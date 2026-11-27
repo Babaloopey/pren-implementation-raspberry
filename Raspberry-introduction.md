@@ -109,3 +109,14 @@ bash ~/ros2_ws/tools/pi_hil.sh
 ```
 
 **Auf dem Laptop:** `start_simulator_hil.cmd 10.175.211.138`
+
+
+auf Raspberry `pinout` eingeben, um Zuweisungen zu sehen. Rx von Pi an Tx von Pico: Receiver zu Transponder. Ground Pin zu Ground Pin verbinden pi zu pico. Sonst Steckerplan googlen.
+
+Jog-Mode:
+source ~/test_venv/bin/activate && cd ~/"testing not ROS" && python jog_mode.py
+
+-> danach String eingeben, der über UART an den Pico gesendet wird.
+
+Zugriff auf Dateisystem:
+F1 in VsCode. Dann remote-ssh. Dann ssh-connection iengeben
