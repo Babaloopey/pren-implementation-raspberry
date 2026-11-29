@@ -9,4 +9,5 @@
 | **Blinde Zone der Kamera** (geradeaus, 25 cm hoch: Boden erst ab ~0.66 m sichtbar) | Knochen beim Anfahren nicht mehr im Bild | «nahe» = unterer Bildrand, danach bis 1 m blind vorfahren bis zum Taster |
 | **Odometrie-Genauigkeit** | Rückweg zum Startfeld ungenau | Rückkehr-Fehler im Simulator messen; Encoder + IMU auf dem Mikrocontroller |
 | `serial_uart` und Mikrocontroller-Protokoll noch offen | keine echte Bewegung | Schnittstelle (`/motor_command`, `/mcu/odom`, Watchdog) ist festgelegt; im Simulator getestet |
+| **HIL-Netzwerk** (Uni-WLAN blockiert Geräte untereinander, Port 7447) | Laptop erreicht den Pi nicht | eigener Router oder Laptop-Hotspot; `Test-NetConnection <PI-IP> -Port 7447`; Rückfall: reiner Laptop-Simulator |
 | Erkennung im Wettbewerb (Licht, Lärm, fremde Person) | falsche oder fehlende Befehle | Schwellen in `voice.yaml`/`vision.yaml`; Tests mit fremden Personen und Störgeräuschen |

@@ -12,7 +12,8 @@ Ein kompakter, autonomer Hunde-Roboter (PREN HS26, «Interaktive Roboter») soll
 * ein **Kunststück** zeigen (max. 1 Minute).
 
 Diese Dokumentation beschreibt die **Software auf dem Raspberry Pi** und den **Simulator** («einfacher
-Digital Twin»), mit dem die Abläufe ohne Hardware entwickelt, getestet und visualisiert werden.
+Digital Twin»), mit dem die Abläufe ohne Hardware entwickelt, getestet und visualisiert werden: rein am
+Laptop oder als **Hardware-in-the-Loop** (echter Pi mit Sensoren, simulierter Mikrocontroller und Spielfeld).
 
 ## Qualitätsziele {#_qualitätsziele}
 

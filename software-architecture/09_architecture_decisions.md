@@ -10,3 +10,4 @@
 | 6 | `state_coordinator` / `command_coordinator` mit `RobotCommand` + `CommandStatus` | Automat bleibt unabhängig vom Mikrocontroller-Protokoll; Erledigt-Meldungen machen «Zielposition erreicht» explizit | Automat sendet direkt Motorbefehle |
 | 7 | Simulator in **Docker** mit **Browser-GUI** | läuft auf allen Team-Laptops (Windows), ein Befehl zum Start, keine X-Fenster nötig | RViz über WSLg (wie im ersten Demo) |
 | 8 | Knochen: zuerst nur **Richtung**, Distanz optional | Richtung braucht keine Kamerahöhe; «nahe» wird über die Position im Bild erkannt | Abstandsschätzung über Kamerahöhe/Neigung (vorbereitet, Parameter `camera_height`) |
+| 9 | **Zenoh** (`rmw_zenoh`) für Hardware-in-the-Loop | eine ausgehende TCP-Verbindung Laptop → Pi genügt, funktioniert durch das NAT von Docker Desktop; überträgt nur abonnierte Topics | Standard-DDS (Multicast-Discovery kommt nicht durch Docker Desktop) oder Fast-DDS-Discovery-Server |

@@ -10,7 +10,7 @@ Software des PREN-Hunde-Roboters (Raspberry Pi, ROS 2 Jazzy) und des Simulators 
 | [04 Lösungsstrategie](04_solution_strategy.md) | Die wichtigsten Grundideen |
 | [05 Bausteinsicht](05_building_block_view.md) | **C3-Diagramm**, alle Nodes, Simulator-Aufbau |
 | [06 Laufzeitsicht](06_runtime_view.md) | **Zustandsdiagramm**, Abläufe Geste und Suche |
-| [07 Verteilungssicht](07_deployment_view.md) | Was läuft wo (Pi, Laptop) |
+| [07 Verteilungssicht](07_deployment_view.md) | Was läuft wo (Pi, Laptop, Hardware-in-the-Loop) |
 | [08 Konzepte](08_concepts.md) | Nachrichten, Ersetzbarkeit, Quittierung, Sicherheit, Logging, Datenschutz |
 | [09 Entscheidungen](09_architecture_decisions.md) | Warum ROS 2, ONNX, MediaPipe, openWakeWord, Docker |
 | [10 Qualität](10_quality_requirements.md) | Messbare Szenarien |

@@ -81,3 +81,10 @@ flowchart TB
 | Knochen-Taster | – | Simulation (Berührung) oder Knopf |
 | `state_coordinator` | Zustandsautomat | Manuell: einzelne `RobotCommand`s senden |
 | `command_coordinator` | am virtuellen Mikrocontroller | Manuell: Mikrocontroller direkt fahren, LED/Buzzer schalten |
+
+**Hardware-in-the-Loop:** Zusätzlich gibt es den Modus **«Auf dem Pi»**. Der Node läuft dann auf dem
+Raspberry Pi; der Simulator startet und ersetzt ihn nicht, sondern zeigt nur, ob er im Netz gefunden
+wird, seine `perf:`-Zeile und sein Log (über `/rosout`). Voreinstellung im HIL-Profil: Gesten, Sprache,
+`state_coordinator` und `command_coordinator` auf dem Pi; Knochen-Erkennung und -Kontakt simuliert, weil
+der Roboterkörper virtuell ist (die Pi-Kamera sieht den Raum, nicht das simulierte Spielfeld). Siehe
+[Verteilungssicht](07_deployment_view.md#_infrastruktur_hil).
