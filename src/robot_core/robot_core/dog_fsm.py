@@ -6,7 +6,7 @@ Top level (diagram "Hunde-Roboter"):
   Grundpositionen --voice SUCH / search button--> Suche --done / 2 min--> Sitzen
   Stehen --voice BRAV--> Brav machen --done / 1 min--> Stehen
   Liegen --Kunststueck (gesture TRICK = thumbs up)--> Kunststueck machen --done / 1 min--> Stehen
-  Sitzen --System ausschalten--> Ausschalten --> end
+  Grundpositionen --System ausschalten--> Ausschalten --> end
 
 Grundpositionen (diagram "Grundpositionen"):
   Stehen --SITZ (gesture/voice)--> Sitzposition einnehmen --> Sitzen
@@ -163,10 +163,10 @@ class DogFSM:
 
     def on_shutdown(self, now):
         self.now = now
-        if self.state == SITZEN:
+        if self.state in GRUNDPOSITIONEN:
             self._enter(AUSSCHALTEN)
         else:
-            self.log(f'"System ausschalten" ignored in {self.state} (only from SITZEN)')
+            self.log(f'"System ausschalten" ignored in {self.state} (only from Stehen/Sitzen/Liegen)')
 
     def on_bone_contact(self, pressed, now):
         self.now = now

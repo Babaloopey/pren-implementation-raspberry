@@ -11,7 +11,7 @@ Subscribes:
   /perception/bone_position   robot_interfaces/BoneDetectionArray
   /odom                       nav_msgs/Odometry  pose relative to the start (command_coordinator)
   /robot_command_status       robot_interfaces/CommandStatus
-  /system/shutdown            std_msgs/Empty  "System ausschalten" (only accepted in SITZEN)
+  /system/shutdown            std_msgs/Empty  "System ausschalten" (only in Stehen/Sitzen/Liegen)
 Publishes:
   /robot_command              robot_interfaces/RobotCommand
   /robot_state                std_msgs/String  current state (latched)

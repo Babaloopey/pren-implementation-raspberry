@@ -1,75 +1,83 @@
 # Bausteinsicht {#section-building-block-view}
 
-## Whitebox Gesamtsystem {#_whitebox_gesamtsystem}
+## Ebene 1: ROS 2 Nodes auf dem Raspberry Pi (C3) {#_whitebox_gesamtsystem}
 
-***\<Übersichtsdiagramm\>***
+**Diagramm:** [`C3 Raspberry final.drawio`](C3%20Raspberry%20final.drawio) (öffnen mit diagrams.net oder
+der VS-Code-Erweiterung «Draw.io Integration»).
 
-Begründung
+Datenfluss in einem Satz: **Treiber** publizieren Sensordaten → **Detektoren** machen daraus Befehle
+bzw. Knochen-Positionen → **`state_coordinator`** entscheidet nach dem Zustandsdiagramm →
+**`command_coordinator`** setzt das in Motor-, LED- und Buzzer-Befehle um → **`serial_uart`** spricht
+mit dem Mikrocontroller.
 
-:   *\<Erläuternder Text\>*
+| Paket | Node | Eingang | Ausgang | Aufgabe |
+|---|---|---|---|---|
+| `robot_vision` | `camera_driver` | Kamera (CSI) | `/camera/image_raw` | 1280×720 BGR, ~30 fps |
+| | `gesture_detector` | `/camera/image_raw` | `/perception/gestures` | MediaPipe Hand + Pose → SITZ, PLATZ, AUF, TRICK; sendet einmal, wenn die Geste in 6 von 10 Bildern stabil ist |
+| | `bone_detector` | `/camera/image_raw` | `/perception/bone_position` (+ `pylon_position`) | YOLO26 ONNX (640 px) → Richtung (`bearing`) jedes Knochens, optional Bodenposition |
+| `robot_audio` | `microphone_driver` | Mikrofon (USB) | `/audio/raw` | 48 kHz → 16 kHz mono, 80-ms-Blöcke |
+| | `voice_command_detector` | `/audio/raw` | `/perception/voice_cmds` | openWakeWord, je ein Modell für SUCH, HIER, BRAV, SITZ |
+| `robot_gpio` | `search_button_driver`, `bone_button_driver` | GPIO | `/perception/search_contact`, `/perception/bone_contact` | Taster gedrückt/losgelassen |
+| | `led_driver`, `speaker_driver` | `/actuation/led_cmds`, `/actuation/speaker_cmds` | GPIO | LED an/aus/blinken, Buzzer beep/double_beep |
+| `robot_core` | `state_coordinator` | Erkennungen, Taster, `/odom`, `/robot_command_status` | `/robot_command`, `/robot_state` | Zustandsautomat (siehe [Laufzeitsicht](06_runtime_view.md)) |
+| | `command_coordinator` | `/robot_command`, `/mcu/odom` | `/motor_command`, `/actuation/*`, `/robot_command_status`, `/odom` | führt Befehle aus, meldet die Erledigung, schreibt das Befehls-Log |
+| `robot_communication` | `serial_uart` (geplant) | `/motor_command` | UART, `/mcu/odom` | Brücke zum Mikrocontroller |
+| `robot_interfaces` | – | – | – | eigene Nachrichtentypen (siehe [Konzepte](08_concepts.md)) |
 
-Enthaltene Bausteine
+**Wichtige Schnittstelle `state_coordinator` ↔ `command_coordinator`:** Jeder `RobotCommand` hat eine
+`id`. `MOVE`, `TURN`, `POSTURE`, `HEAD`, `BEHAVIOR` werden mit `CommandStatus` (gleiche `id`) als
+erledigt gemeldet; erst dann geht der Automat weiter. `STOP`, `VELOCITY` und `SIGNAL` werden sofort
+bestätigt.
 
-:   *\<Beschreibung der enthaltenen Bausteine (Blackboxen)\>*
+**Ohne Mikrocontroller** (`odom_source: internal`) rechnet `command_coordinator` Fahrzeiten aus
+(Distanz / 0.2 m/s, Winkel / 1 rad/s) und schreibt alle Motorbefehle in `~/pren_logs/commands_*.log`.
+**Mit Mikrocontroller** (`odom_source: mcu`) misst er den Fortschritt an `/mcu/odom`.
 
-Wichtige Schnittstellen
+## Ebene 1: Simulator am Laptop (`robot_sim`) {#_simulator}
 
-:   *\<Beschreibung wichtiger Schnittstellen\>*
+Der Simulator ersetzt **nur die Hardware**. Die Roboter-Nodes laufen unverändert als eigene Prozesse
+im selben Docker-Container und sehen dieselben Topics wie auf dem Pi.
 
-### \<Name Blackbox 1\> {#_name_blackbox_1}
+```mermaid
+flowchart TB
+    subgraph Laptop["Laptop: Docker-Container (Ubuntu 24.04, ROS 2 Jazzy)"]
+        direction TB
+        subgraph SIM["simulator (robot_sim)"]
+            MCU["virtueller Mikrocontroller<br/>Watchdog, Beschleunigung, 3 % Radfehler"]
+            WORLD["Spielfeld<br/>Startfeld, Suchsegment, Pylonen, Knochen"]
+            FAKE["Ersatz-Sensoren<br/>Knochen-Erkennung (Kameramodell), Knochen-Kontakt"]
+            GUI["Web-GUI :8080<br/>Spielfeld, Schalter, Knöpfe, Logs"]
+            SUP["Prozess-Steuerung<br/>startet / stoppt echte Nodes"]
+        end
+        BRIDGE["pc_bridge<br/>(ersetzt camera_ und microphone_driver)"]
+        REAL["echte Roboter-Nodes<br/>gesture_detector, voice_command_detector, bone_detector,<br/>state_coordinator, command_coordinator"]
+    end
+    BROWSER(["Browser"]) <-- HTTP --> GUI
+    CLIENT(["tools/pc_bridge_client.py<br/>Windows: Webcam + Mikrofon"]) -- "TCP 5601/5602" --> BRIDGE
+    BRIDGE -- "/camera/image_raw, /audio/raw" --> REAL
+    REAL -- "/motor_command" --> MCU
+    MCU -- "/mcu/odom" --> REAL
+    FAKE -- "/perception/bone_position, /perception/bone_contact" --> REAL
+    GUI -- "Knöpfe: /perception/gestures, /perception/voice_cmds,<br/>Taster, /robot_command, /motor_command" --> REAL
+    SUP -. "ros2 run" .-> REAL
+```
 
-*\<Zweck/Verantwortung\>*
+| Baustein | Ersetzt auf dem Roboter | Funktion |
+|---|---|---|
+| virtueller Mikrocontroller | Mikrocontroller + Motoren via `serial_uart` | führt `/motor_command` aus (Stopp nach 0.5 s ohne Befehl), publiziert gemessene Odometrie mit Fehlern auf `/mcu/odom` |
+| Spielfeld | reales Spielfeld | wahre Roboterpose, Knochen (per Klick setzbar), Pylonen, Person; Geometrie aus der Aufgabenstellung |
+| Ersatz-Sensoren | Kamera + `bone_detector`, Knochen-Taster | Kameramodell (75° diagonal, 25 cm hoch, 3.5 m Reichweite, Aussetzer, Rauschen) → `BoneDetectionArray`; Berührung Roboter–Knochen → `/perception/bone_contact` |
+| `pc_bridge` | `camera_driver`, `microphone_driver` | empfängt Laptop-Webcam und -Mikrofon per TCP, publiziert wie die echten Treiber |
+| Web-GUI | – | zeigt Spielfeld (wahre Pose und Pose laut `/odom`), Zustand, LED/Buzzer, Erkennungen, Ereignisse, Logs |
+| Prozess-Steuerung | – | ein Schalter pro Node: **Echt** startet den echten Node, **Ersatz** schaltet Knöpfe/Simulation frei |
 
-*\<Schnittstelle(n)\>*
+**Schalter pro Node:**
 
-*\<(Optional) Qualitäts-/Leistungsmerkmale\>*
-
-*\<(Optional) Ablageort/Datei(en)\>*
-
-*\<(Optional) Erfüllte Anforderungen\>*
-
-*\<(optional) Offene Punkte/Probleme/Risiken\>*
-
-### \<Name Blackbox 2\> {#_name_blackbox_2}
-
-*\<Blackbox-Template\>*
-
-### \<Name Blackbox n\> {#_name_blackbox_n}
-
-*\<Blackbox-Template\>*
-
-### \<Name Schnittstelle 1\> {#_name_schnittstelle_1}
-
-...​
-
-### \<Name Schnittstelle m\> {#_name_schnittstelle_m}
-
-## Ebene 2 {#_ebene_2}
-
-### Whitebox *\<Baustein 1\>* {#_whitebox_baustein_1}
-
-*\<Whitebox-Template\>*
-
-### Whitebox *\<Baustein 2\>* {#_whitebox_baustein_2}
-
-*\<Whitebox-Template\>*
-
-...​
-
-### Whitebox *\<Baustein m\>* {#_whitebox_baustein_m}
-
-*\<Whitebox-Template\>*
-
-## Ebene 3 {#_ebene_3}
-
-### Whitebox \<\_Baustein x.1\_\> {#_whitebox_baustein_x_1}
-
-*\<Whitebox-Template\>*
-
-### Whitebox \<\_Baustein x.2\_\> {#_whitebox_baustein_x_2}
-
-*\<Whitebox-Template\>*
-
-### Whitebox \<\_Baustein y.1\_\> {#_whitebox_baustein_y_1}
-
-*\<Whitebox-Template\>*
+| Node | Echt | Ersatz |
+|---|---|---|
+| Gestenerkennung | `gesture_detector` mit Laptop-Webcam | Knöpfe SITZ, PLATZ, AUF, Daumen hoch |
+| Spracherkennung | `voice_command_detector` mit Laptop-Mikrofon | Knöpfe SUCH, HIER, BRAV, SITZ |
+| Knochenerkennung | `bone_detector` mit Laptop-Webcam | Simulation auf dem Spielfeld |
+| Knochen-Taster | – | Simulation (Berührung) oder Knopf |
+| `state_coordinator` | Zustandsautomat | Manuell: einzelne `RobotCommand`s senden |
+| `command_coordinator` | am virtuellen Mikrocontroller | Manuell: Mikrocontroller direkt fahren, LED/Buzzer schalten |
