@@ -2,8 +2,23 @@
 
 ## Ebene 1: ROS 2 Nodes auf dem Raspberry Pi (C3) {#_whitebox_gesamtsystem}
 
-**Diagramm:** [`C3 Raspberry final.drawio`](C3%20Raspberry%20final.drawio) (öffnen mit diagrams.net oder
-der VS-Code-Erweiterung «Draw.io Integration»).
+![C3-Diagramm: ROS 2 Nodes auf dem Raspberry Pi](images/c3-raspberry.svg)
+
+*Quelle: [`C3 Raspberry final.drawio`](C3%20Raspberry%20final.drawio)*
+
+**So liest man das Diagramm:**
+
+* **Grün** = Sensoren und Mikrocontroller, **rot** = Aktoren (Buzzer, LED, Motoren) und der
+  Notfall-Taster, **blau** = ROS-2-Nodes. Die farbigen gestrichelten Rahmen sind die ROS-Pakete,
+  der graue Rahmen ist der Raspberry Pi.
+* **Durchgezogene Pfeile** sind Hardware-Verbindungen (CSI, USB, GPIO, UART),
+  **gestrichelte Pfeile** sind ROS-Topics, beschriftet mit Inhalt und Topic-Name.
+* Von **oben nach unten** fliesst ein Befehl: Sensoren → Treiber → Detektoren →
+  `state_coordinator` (entscheidet) → `command_coordinator` (führt aus) → `serial_uart` →
+  Mikrocontroller → Motoren. Rechts gehen die Quittierungen an LED und Buzzer.
+* Die **seitlichen Pfeile** an `robot_core` sind die Rückmeldungen: Erledigt-Meldung und Pose an den
+  `state_coordinator`, gemessene Odometrie vom Mikrocontroller an den `command_coordinator`.
+* Der **Notfall-Taster** wirkt nur in der Hardware auf die Motoren, ohne Software dazwischen.
 
 Datenfluss in einem Satz: **Treiber** publizieren Sensordaten → **Detektoren** machen daraus Befehle
 bzw. Knochen-Positionen → **`state_coordinator`** entscheidet nach dem Zustandsdiagramm →

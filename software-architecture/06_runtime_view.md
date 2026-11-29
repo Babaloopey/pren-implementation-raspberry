@@ -2,8 +2,17 @@
 
 ## Zustandsdiagramm {#_zustandsdiagramm}
 
-**Diagramm:** [`State Diagram.drawio`](State%20Diagram.drawio), umgesetzt in
-`src/robot_core/robot_core/dog_fsm.py`. Es hat drei Ebenen:
+![Zustandsdiagramm des Hunde-Roboters](images/state-diagram.svg)
+
+*Quelle: [`State Diagram.drawio`](State%20Diagram.drawio), umgesetzt in
+`src/robot_core/robot_core/dog_fsm.py`.*
+
+**So liest man das Diagramm:** Jeder Kasten ist ein Zustand, darunter seine Aktion: `entry` beim
+Eintreten (meist «Ton + LED» als Quittierung), `exit` beim Verlassen, `do` solange der Zustand aktiv
+ist. Pfeile sind Übergänge, beschriftet mit dem Auslöser (Befehl, Ereignis oder Zeitlimit). Der Kreis
+ist der Start, der schwarze Punkt das Ende. Die gelben Notizen ergänzen, was der Code zusätzlich macht.
+
+Das Bild hat drei Teile, von oben nach unten:
 
 * **Hunde-Roboter:** Startzustand → Grundpositionen; von dort HIER (30 cm vor, 180°, 30 cm vor, 180°),
   SUCH / Such-Taster → Such-Vorgang → Sitzen, BRAV (aus Stehen), Kunststück (Daumen hoch, aus Liegen),
