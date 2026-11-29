@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="dXb6jUZiWKkaJugq-dhi-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontColor=light-dark(default, #f1e9e9);" value="&lt;span style=&quot;font-family: Recursive; white-space: nowrap;&quot;&gt;&lt;font style=&quot;font-size: 23px;&quot;&gt;C3 Component (Nodes)&lt;/font&gt;&lt;/span&gt;" vertex="1">
+        <mxCell id="dXb6jUZiWKkaJugq-dhi-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontColor=light-dark(default, #f1e9e9);" value="C3 Component (ROS 2 Nodes on the Raspberry Pi)" vertex="1">
           <mxGeometry height="30" width="807" x="-420" y="120" as="geometry" />
         </mxCell>
         <mxCell id="EBwBfDt73AOPhQwHWFEY-38" connectable="0" parent="1" style="group" value="" vertex="1">
@@ -16,28 +16,28 @@
         <mxCell id="Zz-euCv-TkJXa_uTzrgP-10" parent="EBwBfDt73AOPhQwHWFEY-36" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="" vertex="1">
           <mxGeometry height="302" width="500" y="7" as="geometry" />
         </mxCell>
-        <mxCell id="Zz-euCv-TkJXa_uTzrgP-11" parent="EBwBfDt73AOPhQwHWFEY-36" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Recursive;" value="Raspberry Pi Actuation" vertex="1">
+        <mxCell id="Zz-euCv-TkJXa_uTzrgP-11" parent="EBwBfDt73AOPhQwHWFEY-36" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Recursive;" value="Raspberry Pi (GPIO actuators)" vertex="1">
           <mxGeometry height="34.33333333333333" width="152" y="6.998940397350994" as="geometry" />
         </mxCell>
         <mxCell id="pkg-robot-actuation" parent="EBwBfDt73AOPhQwHWFEY-38" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffebee;strokeColor=#c62828;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Recursive;fontSize=13;fontStyle=1;fontColor=#b71c1c;opacity=75;arcSize=0;" value="Package: robot_gpio" vertex="1">
           <mxGeometry height="243" width="205" x="1283" y="1050" as="geometry" />
         </mxCell>
-        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;graph TD\n    %% ROS Nodes (als Ellipsen)\n    CC([\&quot;command_coordinator&lt;br&gt;[ROS Node]\&quot;])\n    SD([\&quot;speaker_driver&lt;br&gt;[ROS Node]\&quot;])\n    LD([\&quot;led_driver&lt;br&gt;[ROS Node]\&quot;])\n\n    %% Externe Hardware\n    Speaker[\&quot;Speaker&lt;br&gt;[Actuator]\&quot;]\n    LED[\&quot;LED&lt;br&gt;[Actuator]\&quot;]\n\n    %% Logische ROS-Verbindungen (Topics)\n    CC -.-&gt; SD\n    CC -.-&gt; LD\n\n    %% Physische Hardware-Verbindungen\n    SD -- \&quot;GPIO\&quot; --&gt; Speaker\n    LD -- \&quot;GPIO\&quot; --&gt; LED\n\n    %% Farben\n    classDef rosNode fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px;\n    classDef actuator fill:#f8cecc,stroke:#b85450;\n\n    class CC,SD,LD rosNode;\n    class Speaker,LED actuator;&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="Zz-euCv-TkJXa_uTzrgP-1">
+        <UserObject label="" id="Zz-euCv-TkJXa_uTzrgP-1">
           <mxCell connectable="0" parent="EBwBfDt73AOPhQwHWFEY-38" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
             <mxGeometry as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="led_driver&#xa;[ROS Node]" mermaidId="n:LD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="led_driver&#xa;[ROS Node]" id="Zz-euCv-TkJXa_uTzrgP-3">
+        <UserObject label="led_driver&#10;[ROS Node]" mermaidId="n:LD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="led_driver&#10;[ROS Node]" id="Zz-euCv-TkJXa_uTzrgP-3">
           <mxCell parent="Zz-euCv-TkJXa_uTzrgP-1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="171" x="1300" y="1210" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="Speaker&#xa;[Actuator]" mermaidId="n:Speaker" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Speaker&#xa;[Actuator]" id="Zz-euCv-TkJXa_uTzrgP-4">
+        <UserObject label="Speaker&#10;[Actuator]" mermaidId="n:Speaker" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Speaker&#10;[Actuator]" id="Zz-euCv-TkJXa_uTzrgP-4">
           <mxCell parent="Zz-euCv-TkJXa_uTzrgP-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="152" x="1570" y="1090.0000000000002" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="speaker_driver&#xa;[ROS Node]" mermaidId="n:SD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="speaker_driver&#xa;[ROS Node]" id="Zz-euCv-TkJXa_uTzrgP-2">
+        <UserObject label="speaker_driver&#10;[ROS Node]" mermaidId="n:SD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="speaker_driver&#10;[ROS Node]" id="Zz-euCv-TkJXa_uTzrgP-2">
           <mxCell parent="Zz-euCv-TkJXa_uTzrgP-1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="171" x="1300" y="1090.0000000000002" as="geometry" />
           </mxCell>
@@ -49,7 +49,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <UserObject label="LED&lt;br&gt;[Actuator] " mermaidId="n:LED" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="LED&#xa;[Actuator]" id="Zz-euCv-TkJXa_uTzrgP-5">
+        <UserObject label="LED&lt;br&gt;[Actuator] " mermaidId="n:LED" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="LED&#10;[Actuator]" id="Zz-euCv-TkJXa_uTzrgP-5">
           <mxCell parent="Zz-euCv-TkJXa_uTzrgP-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="152" x="1570" y="1210.0000000000002" as="geometry" />
           </mxCell>
@@ -61,7 +61,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;graph TD\n    %% Externe Hardware (Sensoren)\n    Camera[\&quot;&lt;&lt;Sensor&gt;&gt;&lt;br&gt;Camera\&quot;]\n    Mic[\&quot;&lt;&lt;Sensor&gt;&gt;&lt;br&gt;Microphone\&quot;]\n\n    %% C4 Container: Raspberry Pi\n    subgraph RPi [\&quot;C3 Component (Nodes) - Raspberry Pi\&quot;]\n        \n        %% Treiber\n        CD([\&quot;camera_driver&lt;br&gt;[ROS Node]\&quot;])\n        MD([\&quot;microphone_driver&lt;br&gt;[ROS Node]\&quot;])\n        \n        %% Prozessoren\n        IP([\&quot;image_processor&lt;br&gt;[ROS Node]\&quot;])\n        VP([\&quot;voice_processor&lt;br&gt;[ROS Node]\&quot;])\n        \n        %% Auswertung\n        GD([\&quot;gesture_detector&lt;br&gt;[ROS Node]\&quot;])\n        BD([\&quot;bone_detector&lt;br&gt;[ROS Node]\&quot;])\n        VCD([\&quot;voice_command_detector&lt;br&gt;[ROS Node]\&quot;])\n        \n        %% Koordination &amp; Ausgabe\n        CC([\&quot;command_coordinator&lt;br&gt;[ROS Node]\&quot;])\n        SU([\&quot;serial_uart&lt;br&gt;[ROS Node]\&quot;])\n    end\n\n    %% Externe Hardware (Aktor/Controller)\n    MC[\&quot;&lt;&lt;Microcontroller&gt;&gt;&lt;br&gt;Micro Controller\&quot;]\n\n    %% Physische Verbindungen (Hardware zu Pi)\n    Camera -- \&quot;USB\&quot; --&gt; CD\n    Mic -- \&quot;USB\&quot; --&gt; MD\n\n    %% Logische ROS Verbindungen (Topics - gestrichelt)\n    CD -. \&quot;raw camera data&lt;br&gt;[Topic: /camera/image_raw]\&quot; .-&gt; IP\n    MD -. \&quot;raw audio data&lt;br&gt;[Topic: /audio/raw]\&quot; .-&gt; VP\n    \n    IP -. \&quot;formatted camera data&lt;br&gt;[Topic: /camera/image_prepared]\&quot; .-&gt; GD\n    IP -. \&quot;formatted camera data&lt;br&gt;[Topic: /camera/image_prepared]\&quot; .-&gt; BD\n    VP -. \&quot;formatted audio data&lt;br&gt;[Topic: /audio/prepared]\&quot; .-&gt; VCD\n    \n    GD -. \&quot;detected gestures&lt;br&gt;[Topic: /perception/gestures]\&quot; .-&gt; CC\n    BD -. \&quot;detected bone&lt;br&gt;[Topic: /perception/bone_position]\&quot; .-&gt; CC\n    VCD -. \&quot;detected voice commands&lt;br&gt;[Topic: /perception/voice_cmds]\&quot; .-&gt; CC\n    \n    CC -. \&quot;robot command&lt;br&gt;[Topic: /robot_command]\&quot; .-&gt; SU\n\n    %% Physische Verbindung (Pi zu Hardware)\n    SU -- \&quot;UART (Serial)\&quot; --&gt; MC\n\n    %% Farben \n    classDef rosNode fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px;\n    classDef hardware fill:#d5e8d4,stroke:#82b366,stroke-width:2px;\n    \n    class CD,MD,IP,VP,GD,BD,VCD,CC,SU rosNode;\n    class Camera,Mic,MC hardware;   &quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="dUNn2bY2ObuyxHyD2aSr-27">
+        <UserObject label="" id="dUNn2bY2ObuyxHyD2aSr-27">
           <mxCell connectable="0" parent="EBwBfDt73AOPhQwHWFEY-38" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
             <mxGeometry as="geometry" />
           </mxCell>
@@ -71,22 +71,22 @@
             <mxGeometry height="1139" width="1640" x="-380" y="180" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="&lt;div&gt;Camera&lt;/div&gt;&lt;div&gt;[Sensor&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(40, 37, 61), rgb(203, 201, 221));&quot;&gt;]&lt;/span&gt;&lt;/div&gt;" mermaidId="n:Camera" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;&lt;Sensor&gt;&gt;&#xa;Camera" id="dUNn2bY2ObuyxHyD2aSr-72">
+        <UserObject label="Pi Camera Module 3&lt;br&gt;[Sensor]" mermaidId="n:Camera" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Pi Camera Module 3&lt;br&gt;[Sensor]" id="dUNn2bY2ObuyxHyD2aSr-72">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="152" x="502.2" y="10" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="Microphone&lt;div&gt;[Sensor]&lt;/div&gt;" mermaidId="n:Mic" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;&lt;Sensor&gt;&gt;&#xa;Microphone" id="dUNn2bY2ObuyxHyD2aSr-73">
+        <UserObject label="Microphone Shure MV7+&lt;br&gt;[Sensor]" mermaidId="n:Mic" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Microphone Shure MV7+&lt;br&gt;[Sensor]" id="dUNn2bY2ObuyxHyD2aSr-73">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="152" x="960" y="10" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="Micro Controller" mermaidId="n:MC" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;&lt;Microcontroller&gt;&gt;&#xa;Micro Controller" id="dUNn2bY2ObuyxHyD2aSr-74">
+        <UserObject label="Micro Controller&lt;br&gt;(Pico)" mermaidId="n:MC" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Micro Controller&lt;br&gt;(Pico)" id="dUNn2bY2ObuyxHyD2aSr-74">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="152" x="508.72" y="1430" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="USB" mermaidId="e:Camera-&gt;CD#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="USB" id="dUNn2bY2ObuyxHyD2aSr-75">
+        <UserObject label="CSI" mermaidId="e:Camera-&gt;CD#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="CSI" id="dUNn2bY2ObuyxHyD2aSr-75">
           <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-72" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;startFill=1;" target="dUNn2bY2ObuyxHyD2aSr-54">
             <mxGeometry relative="1" x="-0.0829" as="geometry">
               <mxPoint as="offset" />
@@ -119,12 +119,12 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <UserObject label="Bone Button&amp;nbsp;&lt;br&gt;&lt;div&gt;[Sensor]&lt;/div&gt;" mermaidId="n:Mic" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;&lt;Sensor&gt;&gt;&#xa;Microphone" id="Zz-euCv-TkJXa_uTzrgP-17">
+        <UserObject label="Bone Button&amp;nbsp;&lt;br&gt;&lt;div&gt;[Sensor]&lt;/div&gt;" mermaidId="n:Mic" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;&lt;Sensor&gt;&gt;&#10;Microphone" id="Zz-euCv-TkJXa_uTzrgP-17">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="152" x="28.72" y="10" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="detected gestures&#xa;[Topic: /perception/gestures]" mermaidId="e:GD-&gt;CC#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.28;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="detected gestures&#xa;[Topic: /perception/gestures]" id="dUNn2bY2ObuyxHyD2aSr-68">
+        <UserObject label="detected gestures&#10;[Topic: /perception/gestures]" mermaidId="e:GD-&gt;CC#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.28;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="detected gestures&#10;[Topic: /perception/gestures]" id="dUNn2bY2ObuyxHyD2aSr-68">
           <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-58" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.25;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;entryDx=0;entryDy=0;" target="dUNn2bY2ObuyxHyD2aSr-61">
             <mxGeometry relative="1" x="-0.6163" y="-5" as="geometry">
               <mxPoint as="offset" />
@@ -135,7 +135,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <UserObject label="detected bone&#xa;[Topic: /perception/bone_position]" mermaidId="e:BD-&gt;CC#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="detected bone&#xa;[Topic: /perception/bone_position]" id="dUNn2bY2ObuyxHyD2aSr-69">
+        <UserObject label="detected bone&#10;[Topic: /perception/bone_position]" mermaidId="e:BD-&gt;CC#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="detected bone&#10;[Topic: /perception/bone_position]" id="dUNn2bY2ObuyxHyD2aSr-69">
           <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-59" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=1;entryX=0.75;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="dUNn2bY2ObuyxHyD2aSr-61">
             <mxGeometry relative="1" x="-0.6015" as="geometry">
               <mxPoint as="offset" />
@@ -149,7 +149,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <UserObject label="detected voice commands&#xa;[Topic: /perception/voice_cmds]" mermaidId="e:VCD-&gt;CC#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.72;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="detected voice commands&#xa;[Topic: /perception/voice_cmds]" id="dUNn2bY2ObuyxHyD2aSr-70">
+        <UserObject label="detected voice commands&#10;[Topic: /perception/voice_cmds]" mermaidId="e:VCD-&gt;CC#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.72;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="detected voice commands&#10;[Topic: /perception/voice_cmds]" id="dUNn2bY2ObuyxHyD2aSr-70">
           <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-60" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dUNn2bY2ObuyxHyD2aSr-61">
             <mxGeometry relative="1" x="-0.3381" as="geometry">
               <mxPoint as="offset" />
@@ -163,7 +163,7 @@
         <mxCell id="Zz-euCv-TkJXa_uTzrgP-130" parent="dUNn2bY2ObuyxHyD2aSr-27" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontFamily=Recursive;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Raspberry Pi&lt;/font&gt;" vertex="1">
           <mxGeometry height="30" width="152" x="-380" y="180" as="geometry" />
         </mxCell>
-        <UserObject label="motor_command&lt;br&gt;[Topic: /robot_command]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="robot command&#xa;[Topic: /robot_command]" id="EBwBfDt73AOPhQwHWFEY-79">
+        <UserObject label="motor commands 20 Hz&lt;br&gt;[Topic: /motor_command]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="motor commands 20 Hz&lt;br&gt;[Topic: /motor_command]" id="EBwBfDt73AOPhQwHWFEY-79">
           <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="EBwBfDt73AOPhQwHWFEY-34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=1;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="dUNn2bY2ObuyxHyD2aSr-62">
             <mxGeometry relative="1" x="-0.1688" as="geometry">
               <mxPoint y="2" as="offset" />
@@ -176,88 +176,30 @@
         <mxCell id="pkg-robot-audio" parent="dUNn2bY2ObuyxHyD2aSr-27" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#8e24aa;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Recursive;fontSize=13;fontStyle=1;fontColor=#4a148c;opacity=75;arcSize=0;" value="Package: robot_audio" vertex="1">
           <mxGeometry height="455" width="292" x="888" y="225" as="geometry" />
         </mxCell>
-        <UserObject label="microphone_driver&#xa;[ROS Node]" mermaidId="n:MD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="microphone_driver&#xa;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-55">
+        <UserObject label="microphone_driver&#10;[ROS Node]" mermaidId="n:MD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="microphone_driver&#10;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-55">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="269.428208386277" x="898.6404066073699" y="258" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="voice_processor&#xa;[ROS Node]" mermaidId="n:VP" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="voice_processor&#xa;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-57">
-          <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
-            <mxGeometry height="67" width="269.428208386277" x="898.6404066073699" y="415" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="voice_command_detector&#xa;[ROS Node]" mermaidId="n:VCD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="voice_command_detector&#xa;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-60">
+        <UserObject label="voice_command_detector&#10;[ROS Node]" mermaidId="n:VCD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="voice_command_detector&#10;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-60">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="269.428208386277" x="898.6404066073699" y="595" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="raw audio data&#xa;[Topic: /audio/raw]" mermaidId="e:MD-&gt;VP#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="raw audio data&#xa;[Topic: /audio/raw]" id="dUNn2bY2ObuyxHyD2aSr-64">
-          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-55" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dUNn2bY2ObuyxHyD2aSr-57">
-            <mxGeometry relative="1" as="geometry">
-              <Array as="points" />
-            </mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="formatted audio data&#xa;[Topic: /audio/prepared]" mermaidId="e:VP-&gt;VCD#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="formatted audio data&#xa;[Topic: /audio/prepared]" id="dUNn2bY2ObuyxHyD2aSr-67">
-          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-57" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dUNn2bY2ObuyxHyD2aSr-60">
-            <mxGeometry relative="1" x="0.0265" as="geometry">
-              <mxPoint as="offset" />
-              <Array as="points" />
-            </mxGeometry>
           </mxCell>
         </UserObject>
         <mxCell id="pkg-robot-vision" parent="dUNn2bY2ObuyxHyD2aSr-27" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Recursive;fontSize=13;fontStyle=1;fontColor=#01579b;opacity=75;arcSize=0;" value="Package: robot_vision" vertex="1">
           <mxGeometry height="455" width="586" x="292" y="225" as="geometry" />
         </mxCell>
-        <UserObject label="image_processor&#xa;[ROS Node]" mermaidId="n:IP" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="image_processor&#xa;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-56">
-          <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
-            <mxGeometry height="67" width="256.3913595933926" x="450.00437102922484" y="415" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="raw camera data&#xa;[Topic: /camera/image_raw]" mermaidId="e:CD-&gt;IP#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="raw camera data&#xa;[Topic: /camera/image_raw]" id="dUNn2bY2ObuyxHyD2aSr-63">
-          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-54" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dUNn2bY2ObuyxHyD2aSr-56">
-            <mxGeometry relative="1" as="geometry">
-              <Array as="points" />
-            </mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="formatted camera data&#xa;[Topic: /camera/image_prepared]" mermaidId="e:IP-&gt;BD#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.64;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="formatted camera data&#xa;[Topic: /camera/image_prepared]" id="dUNn2bY2ObuyxHyD2aSr-66">
-          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.75;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;exitDx=0;exitDy=0;">
-            <mxGeometry relative="1" x="0.381" y="2" as="geometry">
-              <mxPoint as="offset" />
-              <Array as="points">
-                <mxPoint x="642.3" y="511" />
-                <mxPoint x="727.7" y="511" />
-              </Array>
-              <mxPoint x="650.0273881428573" y="482.0000000000002" as="sourcePoint" />
-              <mxPoint x="727.6891519999997" y="595" as="targetPoint" />
-            </mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="camera_driver&#xa;[ROS Node]" mermaidId="n:CD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="camera_driver&#xa;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-54">
+        <UserObject label="camera_driver&#10;[ROS Node]" mermaidId="n:CD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="camera_driver&#10;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-54">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="256.3913595933926" x="450.0043710292249" y="258" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="gesture_detector&#xa;[ROS Node]" mermaidId="n:GD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="gesture_detector&#xa;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-58">
+        <UserObject label="gesture_detector&#10;[ROS Node]" mermaidId="n:GD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="gesture_detector&#10;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-58">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="269.428208386277" x="299.99514483233907" y="595" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="formatted camera data&#xa;[Topic: /camera/image_prepared]" mermaidId="e:IP-&gt;GD#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.35;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="formatted camera data&#xa;[Topic: /camera/image_prepared]" id="dUNn2bY2ObuyxHyD2aSr-65">
-          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.25;exitY=1;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;exitDx=0;exitDy=0;">
-            <mxGeometry relative="1" x="0.4105" as="geometry">
-              <mxPoint as="offset" />
-              <Array as="points">
-                <mxPoint x="514.1" y="514" />
-                <mxPoint x="430" y="514" />
-              </Array>
-              <mxPoint x="584.6127828400004" y="485.53099999999995" as="sourcePoint" />
-              <mxPoint x="430" y="595" as="targetPoint" />
-            </mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="bone_detector&#xa;[ROS Node]" mermaidId="n:BD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="bone_detector&#xa;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-59">
+        <UserObject label="bone_detector&#10;[ROS Node]" mermaidId="n:BD" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="bone_detector&#10;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-59">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="269.428208386277" x="597.7750483492343" y="595" as="geometry" />
           </mxCell>
@@ -265,12 +207,12 @@
         <mxCell id="pkg-robot-communication" parent="dUNn2bY2ObuyxHyD2aSr-27" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2f1;strokeColor=#00897b;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Recursive;fontSize=13;fontStyle=1;fontColor=#004d40;opacity=75;arcSize=0;" value="Package: robot_communication" vertex="1">
           <mxGeometry height="121.5" width="310" x="430" y="1123.5" as="geometry" />
         </mxCell>
-        <UserObject label="serial_uart&#xa;[ROS Node]" mermaidId="n:SU" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="serial_uart&#xa;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-62">
+        <UserObject label="serial_uart&lt;br&gt;[ROS Node, planned]" mermaidId="n:SU" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="serial_uart&lt;br&gt;[ROS Node, planned]" id="dUNn2bY2ObuyxHyD2aSr-62">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="269.428208386277" x="450.00504834923436" y="1160" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="Search Button&amp;nbsp;&lt;br&gt;&lt;div&gt;[Sensor]&lt;/div&gt;" mermaidId="n:Mic" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;&lt;Sensor&gt;&gt;&#xa;Microphone" id="EBwBfDt73AOPhQwHWFEY-124">
+        <UserObject label="Search Button&amp;nbsp;&lt;br&gt;&lt;div&gt;[Sensor]&lt;/div&gt;" mermaidId="n:Mic" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;&lt;Sensor&gt;&gt;&#10;Microphone" id="EBwBfDt73AOPhQwHWFEY-124">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="152" x="-270" y="10" as="geometry" />
           </mxCell>
@@ -290,7 +232,7 @@
             <mxPoint x="132.96676678824286" y="840" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="EBwBfDt73AOPhQwHWFEY-128" connectable="0" parent="EBwBfDt73AOPhQwHWFEY-127" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontSize=14;fontColor=#28253D;labelBackgroundColor=#cccccc;" value="detected button press&lt;br&gt;[Topic: /perception/contact]" vertex="1">
+        <mxCell id="EBwBfDt73AOPhQwHWFEY-128" connectable="0" parent="EBwBfDt73AOPhQwHWFEY-127" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontSize=14;fontColor=#28253D;labelBackgroundColor=#cccccc;" value="search button pressed&lt;br&gt;[Topic: /perception/search_contact]" vertex="1">
           <mxGeometry relative="1" x="-0.0133" y="-3" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
@@ -298,7 +240,7 @@
         <mxCell id="Zz-euCv-TkJXa_uTzrgP-95" edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="Zz-euCv-TkJXa_uTzrgP-16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=2 2;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontSize=14;fontColor=#28253D;labelBackgroundColor=#cccccc;jumpStyle=arc;jumpSize=12;startArrow=none;endArrow=block;endSize=8;targetPerimeterSpacing=4;curved=0;" target="dUNn2bY2ObuyxHyD2aSr-61">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Zz-euCv-TkJXa_uTzrgP-127" connectable="0" parent="Zz-euCv-TkJXa_uTzrgP-95" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontSize=14;fontColor=#28253D;labelBackgroundColor=#cccccc;" value="button press&lt;br&gt;[Topic: /perception/contact]" vertex="1">
+        <mxCell id="Zz-euCv-TkJXa_uTzrgP-127" connectable="0" parent="Zz-euCv-TkJXa_uTzrgP-95" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;fontSize=14;fontColor=#28253D;labelBackgroundColor=#cccccc;" value="bone touched&lt;br&gt;[Topic: /perception/bone_contact]" vertex="1">
           <mxGeometry relative="1" x="0.3663" y="-3" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
@@ -306,12 +248,12 @@
         <mxCell id="pkg-robot-core" parent="dUNn2bY2ObuyxHyD2aSr-27" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#f57c00;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Recursive;fontSize=13;fontStyle=1;fontColor=#e65100;opacity=75;arcSize=0;" value="Package: robot_core" vertex="1">
           <mxGeometry height="273.5" width="310" x="430" y="758.5" as="geometry" />
         </mxCell>
-        <UserObject label="state_coordinator&lt;br&gt;[ROS Node]" mermaidId="n:CC" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="command_coordinator&#xa;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-61">
+        <UserObject label="state_coordinator&lt;br&gt;[ROS Node]" mermaidId="n:CC" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="command_coordinator&#10;[ROS Node]" id="dUNn2bY2ObuyxHyD2aSr-61">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="269.428208386277" x="449.99504834923437" y="800" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="state&lt;br&gt;[Topic: /robot_command]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="robot command&#xa;[Topic: /robot_command]" id="dUNn2bY2ObuyxHyD2aSr-71">
+        <UserObject label="robot commands&lt;br&gt;[Topic: /robot_command]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="robot commands&lt;br&gt;[Topic: /robot_command]" id="dUNn2bY2ObuyxHyD2aSr-71">
           <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-61" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="EBwBfDt73AOPhQwHWFEY-34">
             <mxGeometry relative="1" x="-0.1688" as="geometry">
               <mxPoint y="2" as="offset" />
@@ -319,7 +261,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <UserObject label="command_coordinator&lt;br&gt;[ROS Node]" mermaidId="n:SU" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="serial_uart&#xa;[ROS Node]" id="EBwBfDt73AOPhQwHWFEY-34">
+        <UserObject label="command_coordinator&lt;br&gt;[ROS Node]" mermaidId="n:SU" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="serial_uart&#10;[ROS Node]" id="EBwBfDt73AOPhQwHWFEY-34">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="269.428208386277" x="450.01000000000005" y="950" as="geometry" />
           </mxCell>
@@ -327,17 +269,17 @@
         <mxCell id="EBwBfDt73AOPhQwHWFEY-131" parent="dUNn2bY2ObuyxHyD2aSr-27" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffebee;strokeColor=#c62828;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Recursive;fontSize=13;fontStyle=1;fontColor=#b71c1c;opacity=75;arcSize=0;" value="Package: robot_gpio" vertex="1">
           <mxGeometry height="134" width="605" x="-345" y="224.5" as="geometry" />
         </mxCell>
-        <UserObject label="button_driver&lt;div&gt;[ROS Node]&lt;/div&gt;" mermaidId="n:VP" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="voice_processor&#xa;[ROS Node]" id="Zz-euCv-TkJXa_uTzrgP-16">
+        <UserObject label="bone_button_driver&lt;br&gt;[ROS Node]" mermaidId="n:VP" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="bone_button_driver&lt;br&gt;[ROS Node]" id="Zz-euCv-TkJXa_uTzrgP-16">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="269.428208386277" x="-29.996766788242866" y="258" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="button_driver&lt;div&gt;[ROS Node]&lt;/div&gt;" mermaidId="n:VP" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="voice_processor&#xa;[ROS Node]" id="EBwBfDt73AOPhQwHWFEY-129">
+        <UserObject label="search_button_driver&lt;br&gt;[ROS Node]" mermaidId="n:VP" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="search_button_driver&lt;br&gt;[ROS Node]" id="EBwBfDt73AOPhQwHWFEY-129">
           <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
             <mxGeometry height="67" width="269.428208386277" x="-328.71" y="258" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="LED commands&lt;br&gt;[Topic: /actuation/led_cmds]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="robot command&#xa;[Topic: /robot_command]" id="EBwBfDt73AOPhQwHWFEY-82">
+        <UserObject label="LED commands&lt;br&gt;[Topic: /actuation/led_cmds]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="robot command&#10;[Topic: /robot_command]" id="EBwBfDt73AOPhQwHWFEY-82">
           <mxCell edge="1" parent="EBwBfDt73AOPhQwHWFEY-38" source="EBwBfDt73AOPhQwHWFEY-34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Zz-euCv-TkJXa_uTzrgP-3">
             <mxGeometry relative="1" x="0.3539" as="geometry">
               <mxPoint as="offset" />
@@ -350,7 +292,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <UserObject label="speaker commands&lt;br&gt;[Topic: /actuation/speaker_cmds]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="robot command&#xa;[Topic: /robot_command]" id="EBwBfDt73AOPhQwHWFEY-80">
+        <UserObject label="speaker commands&lt;br&gt;[Topic: /actuation/speaker_cmds]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="robot command&#10;[Topic: /robot_command]" id="EBwBfDt73AOPhQwHWFEY-80">
           <mxCell edge="1" parent="EBwBfDt73AOPhQwHWFEY-38" source="EBwBfDt73AOPhQwHWFEY-34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Zz-euCv-TkJXa_uTzrgP-2">
             <mxGeometry relative="1" x="0.2296" y="-6" as="geometry">
               <mxPoint as="offset" />
@@ -363,7 +305,62 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-      </root>
+      <UserObject label="camera images&lt;br&gt;[Topic: /camera/image_raw]" mermaidId="e:CD-&gt;IP#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="fix-cam-gesture">
+          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-54" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dUNn2bY2ObuyxHyD2aSr-58">
+            <mxGeometry relative="1" as="geometry">
+              </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="camera images&lt;br&gt;[Topic: /camera/image_raw]" mermaidId="e:CD-&gt;IP#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="fix-cam-bone">
+          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-54" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dUNn2bY2ObuyxHyD2aSr-59">
+            <mxGeometry relative="1" as="geometry">
+              </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="audio 16 kHz, 80 ms chunks&lt;br&gt;[Topic: /audio/raw]" mermaidId="e:CD-&gt;IP#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="fix-mic-voice">
+          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-55" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dUNn2bY2ObuyxHyD2aSr-60">
+            <mxGeometry relative="1" as="geometry">
+              </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="command status, pose&lt;br&gt;[Topics: /robot_command_status, /odom]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="fix-cmd-status">
+          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="EBwBfDt73AOPhQwHWFEY-34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" target="dUNn2bY2ObuyxHyD2aSr-61">
+            <mxGeometry relative="1" as="geometry">
+              </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="wheel odometry&lt;br&gt;[Topic: /mcu/odom]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="fix-uart-odom">
+          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-62" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" target="EBwBfDt73AOPhQwHWFEY-34">
+            <mxGeometry relative="1" as="geometry">
+              </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Motors + motor driver&lt;br&gt;[Actuator]" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" id="fix-motors">
+          <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;" vertex="1">
+            <mxGeometry height="67" width="190" x="808.72" y="1430" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Emergency stop&lt;br&gt;[Hardware switch]" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" id="fix-estop">
+          <mxCell parent="dUNn2bY2ObuyxHyD2aSr-27" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;" vertex="1">
+            <mxGeometry height="67" width="190" x="1158.72" y="1430" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="PWM / encoders" mermaidId="e:SU-&gt;MC#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="fix-mcu-motors">
+          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-74" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;startFill=1;" target="fix-motors">
+            <mxGeometry relative="1" as="geometry">
+              </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="cuts motor power&lt;br&gt;(hardware, no software)" mermaidId="e:SU-&gt;MC#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="fix-estop-motors">
+          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="fix-estop" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;startFill=1;" target="fix-motors">
+            <mxGeometry relative="1" as="geometry">
+              </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="fix-legend" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;fontSize=13;" value="Message types (package robot_interfaces): Gesture, VoiceCommand, BoneDetectionArray, AudioChunk, RobotCommand, CommandStatus, MotorCommand. Buttons: std_msgs/Bool, actuation: std_msgs/String, odometry: nav_msgs/Odometry." vertex="1">
+          <mxGeometry height="50" width="1300" x="-400" y="1760" as="geometry" />
+        </mxCell>
+        </root>
     </mxGraphModel>
   </diagram>
 </mxfile>

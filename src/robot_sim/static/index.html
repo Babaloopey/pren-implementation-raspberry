@@ -298,9 +298,9 @@ function warnFor(s) {
 }
 // which commands the state machine accepts (team state diagrams)
 const ACCEPT = {
-  STEHEN: 'Geste SITZ · Geste PLATZ · Sprache SITZ / HIER / SUCH / BRAV · Such-Taster',
+  STEHEN: 'Geste SITZ · Geste PLATZ · Sprache SITZ / HIER / SUCH / BRAV · Such-Taster · System ausschalten',
   SITZEN: 'Geste AUF · Geste PLATZ · Sprache HIER / SUCH · Such-Taster · System ausschalten',
-  LIEGEN: 'Geste AUF · Geste SITZ · Geste Daumen hoch (Kunststück) · Sprache SITZ / HIER / SUCH · Such-Taster',
+  LIEGEN: 'Geste AUF · Geste SITZ · Geste Daumen hoch (Kunststück) · Sprache SITZ / HIER / SUCH · Such-Taster · System ausschalten',
 };
 function renderBanner() {
   const st = S.slots.find(x => x.key === 'state_coordinator'), cc = S.slots.find(x => x.key === 'command_coordinator');

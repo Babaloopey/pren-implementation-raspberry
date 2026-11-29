@@ -51,7 +51,7 @@ jedes Modell eine andere braucht; ein Zwischen-Node würde jedes Bild nur ein zw
 | `/motor_command` | `robot_interfaces/MotorCommand` | `command_coordinator` → Mikrocontroller | `linear`, `angular`, `posture`, `head`, `behavior`; laufend mit 20 Hz (Watchdog) |
 | `/mcu/odom` | `nav_msgs/Odometry` | Mikrocontroller → `command_coordinator` | gemessene Rad-Odometrie (später `serial_uart`, im Simulator der virtuelle Mikrocontroller) |
 | `/robot_state` | `std_msgs/String` (latched) | `state_coordinator` | aktueller Zustand, z. B. `SUCHE_ANFAHREN` |
-| `/system/shutdown` | `std_msgs/Empty` | → `state_coordinator` | «System ausschalten» (nur im Zustand `SITZEN`) |
+| `/system/shutdown` | `std_msgs/Empty` | → `state_coordinator` | «System ausschalten» (aus jeder Grundposition) |
 
 Nachrichten ansehen: `ros2 interface show robot_interfaces/msg/BoneDetection`. In Python:
 
@@ -102,7 +102,7 @@ Such-Vorgang). Der Automat selbst liegt ohne ROS in `robot_core/dog_fsm.py`; jed
 | Sprache SUCH / Such-Taster | jede Grundposition | Such-Vorgang → **Sitzen** (oder nach 2 min) |
 | Sprache BRAV | Stehen | Brav machen → **Stehen** (oder nach 1 min) |
 | Geste Daumen hoch (TRICK) | Liegen | Kunststück machen → **Stehen** (oder nach 1 min) |
-| `/system/shutdown` | Sitzen | Ausschalten → Ende |
+| `/system/shutdown` | jede Grundposition | Ausschalten → Ende |
 
 Befehle in anderen Zuständen werden ignoriert (steht in der Log-Datei). Jedes «entry / Ton + LED»
 ist ein `SIGNAL ACK` (Buzzer `beep`, LED an), «Bellen» ein `SIGNAL BARK` (`double_beep`, LED blinkt).
