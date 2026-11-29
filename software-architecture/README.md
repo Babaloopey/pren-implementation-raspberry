@@ -23,3 +23,8 @@ oder der VS-Code-Erweiterung «Draw.io Integration». In den Kapiteln 05 und 06 
 eingebunden (`images/c3-raspberry.svg`, `images/state-diagram.svg`). **Nach einer Änderung am .drawio**
 das Bild neu exportieren: in draw.io *Datei → Exportieren als → SVG* und die Datei in `images/`
 überschreiben. Die Mermaid-Diagramme in den Kapiteln stellt GitHub direkt dar.
+
+**Als PDF exportieren:** `tools\export_docs_pdf.cmd` (Doppelklick oder im Terminal) erzeugt
+`software-architecture\architektur.pdf` mit Inhaltsverzeichnis, Diagrammen und Mermaid-Grafiken.
+Braucht Pandoc, Microsoft Edge oder Google Chrome und Internet (für Mermaid). Das PDF wird nicht
+eingecheckt (`.gitignore`).
