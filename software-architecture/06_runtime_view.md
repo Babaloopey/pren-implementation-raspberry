@@ -15,8 +15,8 @@ ist der Start, der schwarze Punkt das Ende. Die gelben Notizen ergänzen, was de
 Das Bild hat drei Teile, von oben nach unten:
 
 * **Hunde-Roboter:** Startzustand → Grundpositionen; von dort HIER (30 cm vor, 180°, 30 cm vor, 180°),
-  SUCH / Such-Taster → Such-Vorgang → Sitzen, BRAV (aus Stehen), Kunststück (Daumen hoch, aus Liegen),
-  System ausschalten (aus jeder Grundposition).
+  SUCH / Such-Taster → Such-Vorgang → Sitzen; BRAV und Kunststück (Daumen hoch) → danach Stehen;
+  System ausschalten. Alle diese Befehle gelten in jeder Grundposition.
 * **Grundpositionen:** Stehen, Sitzen, Liegen, gewechselt über SITZ (Geste/Sprache), PLATZ und AUF
   (Geste). Jeder Wechsel quittiert mit Ton + LED.
 * **Such-Vorgang:** Drehen 180° → Scannen (2 s) → ausrichten → anfahren → Kopf senken → bis zur

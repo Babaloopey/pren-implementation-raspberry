@@ -4,8 +4,8 @@ Top level (diagram "Hunde-Roboter"):
   Startzustand --System bereit--> Grundpositionen.Stehen
   Grundpositionen --voice HIER--> Vorwaerts 30 cm -> Drehen 180 -> Vorwaerts 30 cm -> Drehen 180 -> Stehen
   Grundpositionen --voice SUCH / search button--> Suche --done / 2 min--> Sitzen
-  Stehen --voice BRAV--> Brav machen --done / 1 min--> Stehen
-  Liegen --Kunststueck (gesture TRICK = thumbs up)--> Kunststueck machen --done / 1 min--> Stehen
+  Grundpositionen --voice BRAV--> Brav machen --done / 1 min--> Stehen
+  Grundpositionen --Kunststueck (gesture TRICK = thumbs up)--> Kunststueck machen --done / 1 min--> Stehen
   Grundpositionen --System ausschalten--> Ausschalten --> end
 
 Grundpositionen (diagram "Grundpositionen"):
@@ -258,9 +258,9 @@ class DogFSM:
         elif cmd == 'SUCH' and source in ('voice', 'button'):
             self.search_start = self.now
             self._enter(SUCHE_DREHEN)
-        elif cmd == 'BRAV' and source == 'voice' and s == STEHEN:
+        elif cmd == 'BRAV' and source == 'voice':
             self._enter(BRAV_MACHEN)
-        elif cmd == 'TRICK' and s == LIEGEN:
+        elif cmd == 'TRICK':
             self._enter(KUNSTSTUECK_MACHEN)
         elif cmd == 'SITZ' and source in ('gesture', 'voice') and s in (STEHEN, LIEGEN):
             self._enter(SITZPOSITION_EINNEHMEN)
@@ -311,10 +311,10 @@ class DogFSM:
         # ---- Brav / Kunststueck
         elif state == BRAV_MACHEN:
             r.signal(ACK)
-            self._run([('behavior', 'BRAV')], STEHEN)
+            self._run([('behavior', 'BRAV')] + stand, STEHEN)            # ends in Stehen
         elif state == KUNSTSTUECK_MACHEN:
             r.signal(ACK)
-            self._run([('behavior', 'TRICK'), ('posture', STAND)], STEHEN)
+            self._run([('behavior', 'TRICK')] + stand, STEHEN)           # ends in Stehen
         # ---- Suche
         elif state == SUCHE_DREHEN:
             r.signal(ACK)                                       # entry of "Suche"

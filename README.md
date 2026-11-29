@@ -100,8 +100,8 @@ Such-Vorgang). Der Automat selbst liegt ohne ROS in `robot_core/dog_fsm.py`; jed
 | Geste AUF | Sitzen, Liegen | Stehposition einnehmen → **Stehen** |
 | Sprache HIER | jede Grundposition | 30 cm vor, 180°, 30 cm vor, 180° → **Stehen** |
 | Sprache SUCH / Such-Taster | jede Grundposition | Such-Vorgang → **Sitzen** (oder nach 2 min) |
-| Sprache BRAV | Stehen | Brav machen → **Stehen** (oder nach 1 min) |
-| Geste Daumen hoch (TRICK) | Liegen | Kunststück machen → **Stehen** (oder nach 1 min) |
+| Sprache BRAV | jede Grundposition | Brav machen → **Stehen** (oder nach 1 min) |
+| Geste Daumen hoch (TRICK) | jede Grundposition | Kunststück machen → **Stehen** (oder nach 1 min) |
 | `/system/shutdown` | jede Grundposition | Ausschalten → Ende |
 
 Befehle in anderen Zuständen werden ignoriert (steht in der Log-Datei). Jedes «entry / Ton + LED»
@@ -112,13 +112,13 @@ sonst 1 m vor und neu scannen) → auf den Knochen drehen, bis `bearing` < 4° �
 nachlenken, bis der Knochen «nahe» ist → Kopf senken → langsam vor, bis der Knochen-Taster auslöst →
 bellen → zum Start drehen und zurückfahren (aus `/odom`) → Sitzposition, beim Verlassen bellen → Sitzen.
 
-«Knochen ist nahe» ohne bekannte Distanz: Die Unterkante der Box liegt in den unteren 15 % des
-Bildes (`near_bottom_frac`). Bei gesetzter Kamerahöhe gilt stattdessen die Distanz `near_distance`.
+«Knochen ist nahe» ohne bekannte Distanz: Die Unterkante der Box liegt in den unteren 5 % des
+Bildes, ~0.75 m vor der Kamera (`near_bottom_frac`). Bei gesetzter Kamerahöhe gilt stattdessen die Distanz `near_distance`.
 
 **Was die Diagramme offen lassen** (umgesetzt, im Code mit «added» markiert, bitte prüfen):
 * HIER und SUCH aus Sitzen/Liegen nehmen zuerst die Stehposition ein (Fahren im Sitzen?).
 * Knochen beim Ausrichten/Anfahren 2 s nicht mehr gesehen → zurück zu Scannen.
-* Nach Kopf senken 40 cm ohne Kontakt → Kopf hoch, zurück zu Scannen.
+* Nach Kopf senken 1 m ohne Kontakt → Kopf hoch, zurück zu Scannen (`touch_max_distance`).
 * Beim Bellen nach dem Kontakt geht der Kopf wieder hoch.
 * Keine 1-m-Schritte mehr über 5 m vom Start hinaus (Ende des Segments), dann wird bis zum
   2-min-Timeout weiter gescannt.
