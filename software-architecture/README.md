@@ -19,5 +19,7 @@ Software des PREN-Hunde-Roboters (Raspberry Pi, ROS 2 Jazzy) und des Simulators 
 
 **Diagramme:** [`C3 Raspberry final.drawio`](C3%20Raspberry%20final.drawio) und
 [`State Diagram.drawio`](State%20Diagram.drawio), zu öffnen mit [diagrams.net](https://app.diagrams.net)
-oder der VS-Code-Erweiterung «Draw.io Integration». Die Mermaid-Diagramme in den Kapiteln stellt GitHub
-direkt dar.
+oder der VS-Code-Erweiterung «Draw.io Integration». In den Kapiteln 05 und 06 sind sie als Bild
+eingebunden (`images/c3-raspberry.svg`, `images/state-diagram.svg`). **Nach einer Änderung am .drawio**
+das Bild neu exportieren: in draw.io *Datei → Exportieren als → SVG* und die Datei in `images/`
+überschreiben. Die Mermaid-Diagramme in den Kapiteln stellt GitHub direkt dar.
