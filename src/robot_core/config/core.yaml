@@ -30,6 +30,7 @@ state_coordinator:
     start_tolerance: 0.10
     shutdown_delay: 2.0
     poweroff_command: ''               # e.g. 'sudo poweroff' (needs sudo without password)
+    switch_perception: true            # detectors on/off per state (bones only while searching)
 
 command_coordinator:
   ros__parameters:

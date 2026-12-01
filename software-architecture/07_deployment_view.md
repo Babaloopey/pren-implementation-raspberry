@@ -56,7 +56,7 @@ flowchart LR
 
 | Richtung | Topics |
 |---|---|
-| Pi → Laptop | `/motor_command`, `/robot_state`, `/robot_command`, Erkennungen, `/actuation/*`, `/rosout` |
+| Pi → Laptop | `/motor_command`, `/robot_state`, `/robot_command`, Erkennungen, `/perception/*_enable`, `/actuation/*`, `/rosout` |
 | Laptop → Pi | `/mcu/odom`, `/perception/bone_position`, `/perception/bone_contact`, GUI-Knöpfe |
 
 * ROS 2 läuft auf beiden Seiten mit **Zenoh** (`RMW_IMPLEMENTATION=rmw_zenoh_cpp`, `ROS_DOMAIN_ID=17`).

@@ -18,6 +18,8 @@
   Mikrocontroller → Motoren. Rechts gehen die Quittierungen an LED und Buzzer.
 * Die **seitlichen Pfeile** an `robot_core` sind die Rückmeldungen: Erledigt-Meldung und Pose an den
   `state_coordinator`, gemessene Odometrie vom Mikrocontroller an den `command_coordinator`.
+* Die **blauen Pfeile** vom `state_coordinator` zu den Detektoren sind die Ein/Aus-Signale
+  (`/perception/*_enable`): jeder Detektor läuft nur in den Zuständen, die ihn brauchen.
 * Der **Notfall-Taster** wirkt nur in der Hardware auf die Motoren, ohne Software dazwischen.
 
 Datenfluss in einem Satz: **Treiber** publizieren Sensordaten → **Detektoren** machen daraus Befehle
@@ -28,13 +30,13 @@ mit dem Mikrocontroller.
 | Paket | Node | Eingang | Ausgang | Aufgabe |
 |---|---|---|---|---|
 | `robot_vision` | `camera_driver` | Kamera (CSI) | `/camera/image_raw` | 1280×720 BGR, ~30 fps |
-| | `gesture_detector` | `/camera/image_raw` | `/perception/gestures` | MediaPipe Hand + Pose → SITZ, PLATZ, AUF, TRICK; sendet einmal, wenn die Geste in 6 von 10 Bildern stabil ist |
-| | `bone_detector` | `/camera/image_raw` | `/perception/bone_position` (+ `pylon_position`) | YOLO26 ONNX (640 px) → Richtung (`bearing`) jedes Knochens, optional Bodenposition |
+| | `gesture_detector` | `/camera/image_raw`, `/perception/gesture_enable` | `/perception/gestures` | MediaPipe Hand + Pose → SITZ, PLATZ, AUF, TRICK; sendet einmal, wenn die Geste in 6 von 10 Bildern stabil ist |
+| | `bone_detector` | `/camera/image_raw`, `/perception/bone_enable` | `/perception/bone_position` (+ `pylon_position`) | YOLO26 ONNX (640 px) → Richtung (`bearing`) jedes Knochens, optional Bodenposition |
 | `robot_audio` | `microphone_driver` | Mikrofon (USB) | `/audio/raw` | 48 kHz → 16 kHz mono, 80-ms-Blöcke |
-| | `voice_command_detector` | `/audio/raw` | `/perception/voice_cmds` | openWakeWord, je ein Modell für SUCH, HIER, BRAV, SITZ |
+| | `voice_command_detector` | `/audio/raw`, `/perception/voice_enable` | `/perception/voice_cmds` | openWakeWord, je ein Modell für SUCH, HIER, BRAV, SITZ |
 | `robot_gpio` | `search_button_driver`, `bone_button_driver` | GPIO | `/perception/search_contact`, `/perception/bone_contact` | Taster gedrückt/losgelassen |
 | | `led_driver`, `speaker_driver` | `/actuation/led_cmds`, `/actuation/speaker_cmds` | GPIO | LED an/aus/blinken, Buzzer beep/double_beep |
-| `robot_core` | `state_coordinator` | Erkennungen, Taster, `/odom`, `/robot_command_status` | `/robot_command`, `/robot_state` | Zustandsautomat (siehe [Laufzeitsicht](06_runtime_view.md)) |
+| `robot_core` | `state_coordinator` | Erkennungen, Taster, `/odom`, `/robot_command_status` | `/robot_command`, `/robot_state`, `/perception/*_enable` | Zustandsautomat (siehe [Laufzeitsicht](06_runtime_view.md)); schaltet die Detektoren je nach Zustand ein und aus |
 | | `command_coordinator` | `/robot_command`, `/mcu/odom` | `/motor_command`, `/actuation/*`, `/robot_command_status`, `/odom` | führt Befehle aus, meldet die Erledigung, schreibt das Befehls-Log |
 | `robot_communication` | `serial_uart` (geplant) | `/motor_command` | UART, `/mcu/odom` | Brücke zum Mikrocontroller |
 | `robot_interfaces` | – | – | – | eigene Nachrichtentypen (siehe [Konzepte](08_concepts.md)) |
@@ -43,6 +45,13 @@ mit dem Mikrocontroller.
 `id`. `MOVE`, `TURN`, `POSTURE`, `HEAD`, `BEHAVIOR` werden mit `CommandStatus` (gleiche `id`) als
 erledigt gemeldet; erst dann geht der Automat weiter. `STOP`, `VELOCITY` und `SIGNAL` werden sofort
 bestätigt.
+
+**Erkennung nach Bedarf:** `state_coordinator` sendet je Detektor ein Ein/Aus-Signal
+(`/perception/gesture_enable`, `/perception/voice_enable`, `/perception/bone_enable`, `std_msgs/Bool`,
+latched). Bei «aus» meldet sich der Detektor vom Kamerabild bzw. verwirft das Audio; das Modell bleibt
+geladen. So läuft auf dem Pi nie YOLO und MediaPipe gleichzeitig. Welcher Zustand was braucht, steht in
+der [Laufzeitsicht](06_runtime_view.md#_erkennung_je_zustand). Ohne Signal (z. B. Detektor allein
+gestartet) ist ein Detektor eingeschaltet.
 
 **Ohne Mikrocontroller** (`odom_source: internal`) rechnet `command_coordinator` Fahrzeiten aus
 (Distanz / 0.2 m/s, Winkel / 1 rad/s) und schreibt alle Motorbefehle in `~/pren_logs/commands_*.log`.

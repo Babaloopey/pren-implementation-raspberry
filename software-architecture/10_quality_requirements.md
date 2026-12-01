@@ -9,4 +9,4 @@
 | Robustheit | unzulässiger Befehl während der Suche | wird ignoriert und geloggt | umgesetzt, im Simulator getestet |
 | Suche | Knochen im Segment | gefunden, berührt, zurück und sitzend in < 2 min | Simulator: ~45 s, HIL über das Netz: 31 s; Rückkehr 0.1–0.2 m neben dem Start |
 | Testbarkeit | Node ohne Hardware testen | jeder Node im Simulator einzeln echt oder ersetzt | 6 Schalter im GUI |
-| Ressourcen | alle Nodes gleichzeitig auf dem Pi | Last < 4 Kerne, keine Drosselung | offen: erster Lauf mit Unterspannung gedrosselt (siehe Risiken) |
+| Ressourcen | alle Nodes gleichzeitig auf dem Pi | Last < 4 Kerne, keine Drosselung | Knochen- und Gestenerkennung laufen nie gleichzeitig (Erkennung je Zustand); Messung auf dem Pi offen |

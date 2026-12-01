@@ -465,6 +465,9 @@
         <mxCell id="fix-code-note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;Umsetzung:&lt;/b&gt; robot_core/robot_core/dog_fsm.py (Zustände in Grossbuchstaben, z. B. SUCHE_SCANNEN). «entry / Ton + LED» = RobotCommand SIGNAL ACK, «Bellen» = SIGNAL BARK. HIER und SUCH aus Sitzen/Liegen nehmen zuerst die Stehposition ein. Befehle in anderen Zuständen als den Grundpositionen werden ignoriert und geloggt." vertex="1">
           <mxGeometry height="230" width="300" x="430" y="1400" as="geometry" />
         </mxCell>
+        <mxCell id="fix-perception-note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;Erkennung je Zustand&lt;/b&gt; (state_coordinator schaltet die Detektoren über /perception/*_enable)&lt;br&gt;• Grundpositionen und Positionswechsel: Gesten + Sprache &lt;b&gt;an&lt;/b&gt;, Knochen aus&lt;br&gt;• Such-Vorgang von Drehen bis zur Berührung: Knochen &lt;b&gt;an&lt;/b&gt;, Gesten + Sprache aus&lt;br&gt;• Rückweg, HIER, Brav, Kunststück, Ausschalten: alles aus&lt;br&gt;Abgeschaltete Detektoren behalten ihr Modell geladen und sind mit dem nächsten Bild wieder bereit." vertex="1">
+          <mxGeometry height="190" width="300" x="430" y="1650" as="geometry" />
+        </mxCell>
         </root>
     </mxGraphModel>
   </diagram>

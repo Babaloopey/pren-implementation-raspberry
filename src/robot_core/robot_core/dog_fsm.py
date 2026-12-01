@@ -102,6 +102,24 @@ def wrap(a):
     return math.atan2(math.sin(a), math.cos(a))
 
 
+# Which recognition the state needs (the state_coordinator switches the detectors on and off,
+# so the Pi never runs YOLO and MediaPipe at the same time):
+#   commands (gestures + voice): only where the state machine accepts commands, plus the short
+#     posture changes between the Grundpositionen (no flicker, the debounce keeps running)
+#   bones: during the search until the bone is touched; enabled already while turning 180 deg
+#     so the detector delivers in time for the first scan
+COMMAND_STATES = (STARTZUSTAND,) + GRUNDPOSITIONEN + (
+    SITZPOSITION_EINNEHMEN, STEHPOSITION_EINNEHMEN, LIEGEPOSITION_EINNEHMEN)
+BONE_STATES = (SUCHE_DREHEN, SUCHE_SCANNEN, SUCHE_VORWAERTS_1M, SUCHE_AUSRICHTEN, SUCHE_ANFAHREN,
+               SUCHE_KOPF_SENKEN, SUCHE_BERUEHREN)
+
+
+def perception_for(state):
+    """{'gesture': bool, 'voice': bool, 'bone': bool} for a state of the machine."""
+    commands = state in COMMAND_STATES
+    return {'gesture': commands, 'voice': commands, 'bone': state in BONE_STATES}
+
+
 class RobotPort:
     """What the state machine needs from the robot. Awaited commands return an id that later
     comes back through DogFSM.on_done(id); fire-and-forget commands return nothing useful."""

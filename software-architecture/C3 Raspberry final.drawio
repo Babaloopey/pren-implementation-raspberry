@@ -326,7 +326,7 @@
         <UserObject label="command status, pose&lt;br&gt;[Topics: /robot_command_status, /odom]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="fix-cmd-status">
           <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="EBwBfDt73AOPhQwHWFEY-34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" target="dUNn2bY2ObuyxHyD2aSr-61">
             <mxGeometry relative="1" as="geometry">
-              </mxGeometry>
+              <mxPoint as="offset" x="115" y="0" /></mxGeometry>
           </mxCell>
         </UserObject>
         <UserObject label="wheel odometry&lt;br&gt;[Topic: /mcu/odom]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="fix-uart-odom">
@@ -360,6 +360,24 @@
         <mxCell id="fix-legend" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;fontSize=13;" value="Message types (package robot_interfaces): Gesture, VoiceCommand, BoneDetectionArray, AudioChunk, RobotCommand, CommandStatus, MotorCommand. Buttons: std_msgs/Bool, actuation: std_msgs/String, odometry: nav_msgs/Odometry." vertex="1">
           <mxGeometry height="50" width="1300" x="-400" y="1760" as="geometry" />
         </mxCell>
+        <UserObject label="" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="enable-gesture">
+          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-61" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;strokeColor=#1565C0;fontColor=#0D47A1;" target="dUNn2bY2ObuyxHyD2aSr-58">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="584.7" y="669" /><mxPoint x="515.5" y="669" /></Array></mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="on/off per state&lt;br&gt;[Topics: /perception/*_enable]" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="enable-bone">
+          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-61" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;strokeColor=#1565C0;fontColor=#0D47A1;" target="dUNn2bY2ObuyxHyD2aSr-59">
+            <mxGeometry relative="1" as="geometry" x="-0.45">
+              <Array as="points"><mxPoint x="584.7" y="669" /><mxPoint x="665.1" y="669" /></Array><mxPoint as="offset" x="0" y="0" /></mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:CC-&gt;SU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" id="enable-voice">
+          <mxCell edge="1" parent="dUNn2bY2ObuyxHyD2aSr-27" source="dUNn2bY2ObuyxHyD2aSr-61" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;strokeColor=#1565C0;fontColor=#0D47A1;" target="dUNn2bY2ObuyxHyD2aSr-60">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="584.7" y="669" /><mxPoint x="966.0" y="669" /></Array></mxGeometry>
+          </mxCell>
+        </UserObject>
         </root>
     </mxGraphModel>
   </diagram>

@@ -12,6 +12,9 @@ Technology as in PythonProject/poc.py, but MediaPipe only:
 
 Subscribes:
   image_topic (sensor_msgs/Image, default /camera/image_raw from camera_driver)
+  /perception/gesture_enable std_msgs/Bool (latched, from state_coordinator). false: the node
+                             unsubscribes from the camera and does nothing; the models stay loaded,
+                             so it is back with the next frame. Until the first message: on.
 Publishes:
   /perception/gestures       robot_interfaces/Gesture, once each time a gesture becomes stable
   /perception/gesture_debug  sensor_msgs/Image (only with publish_debug_image:=true)
@@ -30,8 +33,9 @@ from rclpy.node import Node
 from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
 from robot_interfaces.msg import Gesture
 from sensor_msgs.msg import Image
+from std_msgs.msg import Bool
 
-from .bone_detector import default_model
+from .bone_detector import ENABLE_QOS, default_model
 from .gesture_logic import DEFAULTS, NONE, GestureLogic, mediapipe_persons
 from .perf import PerfStats, age_ms
 
@@ -49,7 +53,8 @@ class GestureDetector(Node):
             ('gesture_model_path', default_model('gesture_recognizer.task')),
             ('pose_model_path', default_model('pose_landmarker_lite.task')),
             ('image_topic', '/camera/image_raw'),
-            ('max_rate', 15.0),              # Hz; the vote window (history_length) is in frames
+            ('enable_topic', '/perception/gesture_enable'),   # '' = always on
+            ('max_rate', 15.0),             # Hz; the vote window (history_length) is in frames
             ('process_width', 640),          # downscale before inference (0 = keep size)
             ('pose_every_n', 2),             # pose only every n-th frame, box reused in between
             ('num_poses', 2),                # the largest person is used
@@ -100,9 +105,26 @@ class GestureDetector(Node):
         self.debug_pub = (self.create_publisher(Image, '/perception/gesture_debug', 1)
                           if self.p['publish_debug_image'] else None)
 
-        self.create_subscription(Image, self.p['image_topic'], self.on_image, IMAGE_QOS)
+        self.image_sub = None
+        self.set_enabled(True)
+        if self.p['enable_topic']:
+            self.create_subscription(Bool, self.p['enable_topic'], lambda m: self.set_enabled(m.data), ENABLE_QOS)
         self.create_timer(1.0 / max(self.p['max_rate'], 0.1), self.step)
         self.get_logger().info(f'gesture_detector ready on {self.p["image_topic"]} (SITZ / PLATZ / AUF / TRICK)')
+
+    def set_enabled(self, on):
+        """Switched by the state_coordinator: no camera subscription = no image copies, no inference."""
+        if on == (self.image_sub is not None):
+            return
+        if on:
+            self.logic.reset()               # start with an empty vote, no gesture from before
+            self.published = NONE
+            self.last_frame_time = time.monotonic()
+            self.image_sub = self.create_subscription(Image, self.p['image_topic'], self.on_image, IMAGE_QOS)
+        else:
+            self.destroy_subscription(self.image_sub)
+            self.image_sub, self.latest = None, None
+        self.get_logger().info('enabled' if on else 'disabled (state_coordinator)')
 
     def on_image(self, msg):
         if self.latest is not None:

@@ -15,6 +15,10 @@ Subscribes:
 Publishes:
   /robot_command              robot_interfaces/RobotCommand
   /robot_state                std_msgs/String  current state (latched)
+  /perception/gesture_enable  std_msgs/Bool    recognition the current state needs (latched,
+  /perception/voice_enable    std_msgs/Bool    see dog_fsm.perception_for): bones only during the
+  /perception/bone_enable     std_msgs/Bool    search, gestures + voice only when commands count.
+                                               switch_perception:=false keeps everything on.
 Log file:
   <log_dir>/states_<date>.log  every state change and every ignored command
 """
@@ -29,7 +33,7 @@ from robot_interfaces.msg import (BoneDetection, BoneDetectionArray, CommandStat
                                   RobotCommand, VoiceCommand)
 from std_msgs.msg import Bool, Empty, String
 
-from .dog_fsm import DEFAULTS, DogFSM, RobotPort
+from .dog_fsm import DEFAULTS, DogFSM, RobotPort, perception_for
 from .filelog import file_logger
 
 LATCHED = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -96,15 +100,19 @@ class StateCoordinator(Node):
             ('near_distance', 0.35),          # ... or the floor projection is closer than this (m)
             ('min_bone_score', 0.5),
             ('poweroff_command', ''),         # e.g. 'sudo poweroff'; empty = only stop the nodes' work
+            ('switch_perception', True),      # switch the detectors on/off per state (saves CPU on the Pi)
         ] + [(k, v) for k, v in DEFAULTS.items()])
         self.p = {prm.name: prm.value for prm in params}
 
         self.flog, path = file_logger('states', self.p['log_dir'], 'states')
         self.cmd_pub = self.create_publisher(RobotCommand, '/robot_command', 10)
         self.state_pub = self.create_publisher(String, '/robot_state', LATCHED)
+        self.enable_pubs = {name: self.create_publisher(Bool, f'/perception/{name}_enable', LATCHED)
+                            for name in ('gesture', 'voice', 'bone')}
+        self.enabled = {}
 
         self.fsm = DogFSM(RosRobot(self), log=self.log, **{k: self.p[k] for k in DEFAULTS})
-        self.fsm.on_state_change = lambda old, new: self.state_pub.publish(String(data=new))
+        self.fsm.on_state_change = self.on_state_change
         self.started = False
         self.search_pressed = False
         self.pose = None
@@ -130,6 +138,16 @@ class StateCoordinator(Node):
     def log(self, text):
         self.get_logger().info(text)
         self.flog.info(text)
+
+    def on_state_change(self, old, new):
+        self.state_pub.publish(String(data=new))
+        want = perception_for(new) if self.p['switch_perception'] else dict.fromkeys(self.enable_pubs, True)
+        changed = {k: v for k, v in want.items() if self.enabled.get(k) != v}
+        for name, on in changed.items():
+            self.enable_pubs[name].publish(Bool(data=on))
+        if changed:
+            self.enabled.update(changed)
+            self.log('perception: ' + ', '.join(f'{k} {"on" if v else "off"}' for k, v in changed.items()))
 
     # ------------------------------------------------------------------ inputs
     def on_search_button(self, msg):

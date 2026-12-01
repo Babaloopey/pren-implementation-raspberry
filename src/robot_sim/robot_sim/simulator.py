@@ -14,6 +14,8 @@
     "pi" (hardware-in-the-loop, profile:=hil): the node runs on the Raspberry Pi; the simulator
     neither starts nor replaces it, it only shows whether it is seen and its log (/rosout).
   * buttons for everything a human does: gestures, words, search button, shutdown
+  * follows the detector switches of the state_coordinator (/perception/*_enable): the simulated
+    bone_detector and the gesture/voice buttons stay silent while the real node would be off
   * web GUI on http://localhost:<http_port>
 """
 import collections
@@ -62,6 +64,8 @@ ACTIONS = {'STOP': RobotCommand.STOP, 'MOVE': RobotCommand.MOVE, 'TURN': RobotCo
            'VELOCITY': RobotCommand.VELOCITY, 'POSTURE': RobotCommand.POSTURE, 'HEAD': RobotCommand.HEAD,
            'BEHAVIOR': RobotCommand.BEHAVIOR, 'SIGNAL': RobotCommand.SIGNAL}
 ACTION_NAMES = {v: k for k, v in ACTIONS.items()}
+LATCHED = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+ENABLE_LABELS = {'gesture': 'Gestenerkennung', 'voice': 'Spracherkennung', 'bone': 'Knochenerkennung'}
 
 
 def yaw_of(q):
@@ -132,12 +136,15 @@ class Simulator(Node):
         self.bridge_status = {}
         self.det_due = 0.0
         self.voice_scores = {'values': [], 'peaks': [], 't': 0.0}
+        self.enabled = {k: True for k in ENABLE_LABELS}   # like the detectors before the first switch
 
         self.create_subscription(Odometry, '/odom', self.on_belief, 20)
         # latched like the publisher in state_coordinator: the current state arrives even when the
         # simulator connects later (e.g. to the Pi)
-        self.create_subscription(String, '/robot_state', self.on_robot_state,
-                                 QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        self.create_subscription(String, '/robot_state', self.on_robot_state, LATCHED)
+        for name in ENABLE_LABELS:
+            self.create_subscription(Bool, f'/perception/{name}_enable',
+                                     lambda m, n=name: self.on_enable(n, m.data), LATCHED)
         self.create_subscription(RobotCommand, '/robot_command', self.on_robot_command, 50)
         self.create_subscription(CommandStatus, '/robot_command_status', self.on_status, 50)
         self.create_subscription(Gesture, '/perception/gestures',
@@ -237,6 +244,13 @@ class Simulator(Node):
         with self.lock:
             self.robot_state = msg.data
         self.event('Zustand', msg.data)
+
+    def on_enable(self, name, on):
+        with self.lock:
+            changed = self.enabled.get(name) != on
+            self.enabled[name] = on
+        if changed:
+            self.event('Freigabe', f'{ENABLE_LABELS[name]} {"an" if on else "aus"}')
 
     def on_robot_command(self, msg):
         name = ACTION_NAMES.get(msg.action, str(msg.action))
@@ -338,7 +352,7 @@ class Simulator(Node):
             self.bone_contact_pub.publish(Bool(data=contact))
         self.contact = contact
 
-        if self.slots['bone_detector']['mode'] == 'sim' and t >= self.det_due:
+        if self.slots['bone_detector']['mode'] == 'sim' and self.enabled['bone'] and t >= self.det_due:
             self.det_due = t + 1.0 / self.p['detection_rate']
             self.publish_sim_detections()
 
@@ -407,6 +421,7 @@ class Simulator(Node):
                 'manual_status': {str(k): v for k, v in list(self.manual_status.items())[-30:]},
                 'images': {k: round(time.time() - v[1], 1) for k, v in self.images.items()},
                 'voice_scores': self.voice_scores if t - self.voice_scores['t'] < 2.0 else None,
+                'enabled': dict(self.enabled),
             }
 
     def local_nodes(self):
@@ -439,6 +454,10 @@ class Simulator(Node):
                 if a['slot'] == 'bone_button' and a['mode'] == 'sim':
                     self.contact = None                     # publish the current contact state again
                 self.apply_modes()
+        elif kind in ('gesture', 'voice') and not self.enabled[kind]:
+            # the real detector would be switched off now, so a gesture / word gets lost
+            self.event('Freigabe', f'{a["command"]} verworfen: {ENABLE_LABELS[kind]} ist aus')
+            return {'ok': False, 'disabled': True}
         elif kind == 'gesture':
             m = Gesture()
             m.header.stamp = self.get_clock().now().to_msg()
@@ -506,6 +525,7 @@ class Simulator(Node):
             self.world.reset(random_bones=False)
             self.motor.update(linear=0.0, angular=0.0, t=0.0)
             self.belief, self.belief_trace, self.robot_state = None, [], '-'
+            self.enabled = {k: True for k in ENABLE_LABELS}   # the restarted state_coordinator sends them again
             self.led = 'off'
         self.event('Welt', 'Neustart: Roboter im Startfeld' + (', Kern-Nodes neu gestartet' if procs else ''))
         if any(s['mode'] == 'pi' for k, s in self.slots.items() if k in ('state_coordinator', 'command_coordinator')):

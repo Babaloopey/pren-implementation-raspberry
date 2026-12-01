@@ -13,6 +13,9 @@ z up; floor at z = -camera_height) and `has_position = true`.
 
 Subscribes:
   image_topic (sensor_msgs/Image, default /camera/image_raw from camera_driver)
+  /perception/bone_enable  std_msgs/Bool (latched, from state_coordinator). false: the node
+                           unsubscribes from the camera and does nothing; the model stays loaded,
+                           so it is back with the next frame. Until the first message: on.
 Publishes (every processed image, empty list = nothing seen):
   /perception/bone_position   robot_interfaces/BoneDetectionArray  bones
   /perception/pylon_position  robot_interfaces/BoneDetectionArray  pylons
@@ -31,9 +34,10 @@ import rclpy.executors
 from ament_index_python.packages import get_package_share_directory
 from cv_bridge import CvBridge
 from rclpy.node import Node
-from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
+from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
 from robot_interfaces.msg import BoneDetection, BoneDetectionArray
 from sensor_msgs.msg import Image
+from std_msgs.msg import Bool
 
 from .perf import PerfStats, age_ms
 from .yolo_onnx import YoloOnnx
@@ -42,6 +46,9 @@ from .yolo_onnx import YoloOnnx
 # (measured: ~50 % of the frames). Reliable with a short queue delivers all of them; only the
 # newest frame is processed anyway.
 IMAGE_QOS = QoSProfile(depth=2, history=HistoryPolicy.KEEP_LAST, reliability=ReliabilityPolicy.RELIABLE)
+# on/off switch from the state_coordinator: latched, a (re)started detector gets the current value
+ENABLE_QOS = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                        durability=DurabilityPolicy.TRANSIENT_LOCAL)
 
 # model class index -> class_id on the topic
 CLASSES = {0: BoneDetection.BONE, 1: BoneDetection.PYLON}
@@ -100,6 +107,7 @@ class BoneDetector(Node):
         params = self.declare_parameters('', [
             ('model_path', default_model('bone_recognition_640.onnx')),
             ('image_topic', '/camera/image_raw'),
+            ('enable_topic', '/perception/bone_enable'),   # '' = always on
             ('conf_threshold', 0.5),
             ('iou_threshold', 0.45),
             ('max_rate', 5.0),               # Hz, inference rate limit (640 px on a Pi: ~3-6 Hz)
@@ -132,12 +140,26 @@ class BoneDetector(Node):
         self.debug_pub = (self.create_publisher(Image, '/perception/bone_debug', 1)
                           if self.p['publish_debug_image'] else None)
 
-        self.create_subscription(Image, self.p['image_topic'], self.on_image, IMAGE_QOS)
+        self.image_sub = None
+        self.set_enabled(True)
+        if self.p['enable_topic']:
+            self.create_subscription(Bool, self.p['enable_topic'], lambda m: self.set_enabled(m.data), ENABLE_QOS)
         self.create_timer(1.0 / max(self.p['max_rate'], 0.1), self.step)
         self.get_logger().info(
             f'bone_detector ready: {os.path.basename(path)} '
             f'({self.model.input_w}x{self.model.input_h}, classes {self.model.names}) '
             f'on {self.p["image_topic"]}')
+
+    def set_enabled(self, on):
+        """Switched by the state_coordinator: no camera subscription = no image copies, no inference."""
+        if on == (self.image_sub is not None):
+            return
+        if on:
+            self.image_sub = self.create_subscription(Image, self.p['image_topic'], self.on_image, IMAGE_QOS)
+        else:
+            self.destroy_subscription(self.image_sub)
+            self.image_sub, self.latest = None, None
+        self.get_logger().info('enabled' if on else 'disabled (state_coordinator)')
 
     def on_image(self, msg):
         if self.latest is not None:

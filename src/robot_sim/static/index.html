@@ -80,6 +80,8 @@ dialog pre { margin: 0; padding: 12px; max-height: 70vh; overflow: auto; font: 1
 .banner { margin: 12px 16px 0; padding: 10px 14px; border-radius: 8px; background: color-mix(in srgb, var(--warn) 18%, var(--panel)); border: 1px solid var(--warn); }
 .banner:empty { display: none; }
 .node .perf.warn { color: var(--warn); font-weight: 600; }
+.node .off-tag { font-size: 10px; font-weight: 600; padding: 0 5px; border-radius: 6px; background: var(--muted); color: var(--bg); vertical-align: middle; }
+button.muted { opacity: .45; text-decoration: line-through; }
 .bars { display: grid; grid-template-columns: 48px 1fr 44px; gap: 4px 8px; align-items: center; font: 12px ui-monospace, Consolas, monospace; }
 .bar { position: relative; height: 14px; background: var(--btn); border-radius: 4px; overflow: hidden; }
 .bar .v { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
@@ -326,6 +328,9 @@ function renderBanner() {
       + `<span>${(vs.peaks[i] || 0).toFixed(2)}</span>`).join('');
   }
 }
+// detector switches of the state_coordinator (/perception/*_enable)
+const ENABLE_KEY = { gesture_detector: 'gesture', voice_command_detector: 'voice', bone_detector: 'bone' };
+function isOff(key) { const e = S && S.enabled && ENABLE_KEY[key]; return e ? S.enabled[e] === false : false; }
 function renderNodes() {
   const html = S.slots.map(s => {
     const st = s.mode === 'pi' ? (s.seen ? 'run' : 'dead')
@@ -336,7 +341,7 @@ function renderNodes() {
       : s.mode === 'real' ? (s.perf || (s.running ? 'läuft' : `gestoppt, exit ${s.exit}`))
       : 'Ersatz: ' + (s.mode === 'sim' ? 'Simulation' : 'Knöpfe / manuell');
     return `<div class="node"><span class="status ${st}" title="${title}"></span>
-      <span class="name">${s.label}</span>
+      <span class="name">${s.label}${isOff(s.key) ? ' <span class="off-tag" title="vom state_coordinator abgeschaltet (in diesem Zustand nicht gebraucht)">aus</span>' : ''}</span>
       <span class="seg">${s.modes.map(m => `<button data-slot="${s.key}" data-mode="${m}" class="${m === s.mode ? 'active' : ''}">${MODE_LABEL[m]}</button>`).join('')}</span>
       ${s.process || s.mode === 'pi' ? `<button data-log="${s.key}" title="Ausgabe des Nodes">Log</button>` : '<span></span>'}
       <span class="perf${warnFor(s) ? ' warn' : ''}">${warnFor(s) || info}</span></div>`;
@@ -350,8 +355,16 @@ function renderNodes() {
   if (bh !== bridgeHtml) { $('bridge').innerHTML = bh; bridgeHtml = bh; }
 }
 function renderInputs() {
-  document.querySelectorAll('[data-gesture]').forEach(b => b.disabled = mode('gesture_detector') !== 'buttons');
-  document.querySelectorAll('[data-voice]').forEach(b => b.disabled = mode('voice_command_detector') !== 'buttons');
+  document.querySelectorAll('[data-gesture]').forEach(b => {
+    b.disabled = mode('gesture_detector') !== 'buttons';
+    b.classList.toggle('muted', isOff('gesture_detector'));
+    b.title = isOff('gesture_detector') ? 'Gestenerkennung ist in diesem Zustand abgeschaltet: die Geste geht verloren' : '';
+  });
+  document.querySelectorAll('[data-voice]').forEach(b => {
+    b.disabled = mode('voice_command_detector') !== 'buttons';
+    b.classList.toggle('muted', isOff('voice_command_detector'));
+    b.title = isOff('voice_command_detector') ? 'Spracherkennung ist in diesem Zustand abgeschaltet: das Wort geht verloren' : '';
+  });
   $('boneBtn').disabled = mode('bone_button') !== 'button';
   const manual = mode('state_coordinator') === 'manual', mcu = mode('command_coordinator') === 'manual';
   $('manualPanel').classList.toggle('off', !manual);

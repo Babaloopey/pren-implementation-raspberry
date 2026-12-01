@@ -40,9 +40,19 @@ Erkennungen in Zuständen, die laut Diagramm nichts annehmen, werden ignoriert u
 * Erkennungs-Nodes loggen alle 10 s eine `perf:`-Zeile (Bilder/s, Rechenzeit, Latenz bzw. verlorene
   Audio-Blöcke); `tools/benchmark.py` misst die Modelle ohne ROS.
 
+## Rechenzeit: Erkennung nach Bedarf {#_erkennung_nach_bedarf}
+
+Nur der `state_coordinator` weiss, was der Roboter gerade braucht. Er schaltet die Detektoren über
+`/perception/{gesture,voice,bone}_enable` (latched `std_msgs/Bool`) ein und aus, die Detektoren
+gehorchen nur. Ausgeschaltet heisst: kein Kamera-Abo, keine Inferenz, Modell bleibt im Speicher
+(Details in der [Laufzeitsicht](06_runtime_view.md#_erkennung_je_zustand)). Im Simulator gilt das auch
+für die Ersatz-Nodes: der simulierte `bone_detector` schweigt, und Gesten-/Sprach-Knöpfe werden
+verworfen, solange die echte Erkennung aus wäre. Das GUI zeigt abgeschaltete Detektoren mit «aus».
+
 ## Datenschutz {#_datenschutz}
 
-Kamera- und Audiodaten werden **nur im Arbeitsspeicher** des Pi verarbeitet und nicht gespeichert oder
+Kamera- und Audiodaten werden **nur im Arbeitsspeicher** des Pi verarbeitet, und zwar nur von den
+Detektoren, die der aktuelle Zustand braucht. Sie werden nicht gespeichert oder
 übertragen; es gibt keine Cloud-Dienste. Gespeichert werden nur Text-Logs (Zustände, Befehle,
 Erkennungs-Ergebnisse). Bilder entstehen nur, wenn das Team bewusst `frame_saver` startet (für Tests
 und Training). Im Simulator bleiben Webcam und Mikrofon auf dem eigenen Laptop und sind nur aktiv,

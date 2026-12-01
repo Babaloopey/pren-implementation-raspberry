@@ -52,6 +52,7 @@ jedes Modell eine andere braucht; ein Zwischen-Node würde jedes Bild nur ein zw
 | `/mcu/odom` | `nav_msgs/Odometry` | Mikrocontroller → `command_coordinator` | gemessene Rad-Odometrie (später `serial_uart`, im Simulator der virtuelle Mikrocontroller) |
 | `/robot_state` | `std_msgs/String` (latched) | `state_coordinator` | aktueller Zustand, z. B. `SUCHE_ANFAHREN` |
 | `/system/shutdown` | `std_msgs/Empty` | → `state_coordinator` | «System ausschalten» (aus jeder Grundposition) |
+| `/perception/gesture_enable`, `/perception/voice_enable`, `/perception/bone_enable` | `std_msgs/Bool` (latched) | `state_coordinator` → Detektoren | Detektor ein/aus je nach Zustand (Knochen nur während der Suche, Gesten + Sprache nur in den Grundpositionen) |
 
 Nachrichten ansehen: `ros2 interface show robot_interfaces/msg/BoneDetection`. In Python:
 
@@ -106,6 +107,13 @@ Such-Vorgang). Der Automat selbst liegt ohne ROS in `robot_core/dog_fsm.py`; jed
 
 Befehle in anderen Zuständen werden ignoriert (steht in der Log-Datei). Jedes «entry / Ton + LED»
 ist ein `SIGNAL ACK` (Buzzer `beep`, LED an), «Bellen» ein `SIGNAL BARK` (`double_beep`, LED blinkt).
+
+**Erkennung je Zustand** (spart Rechenzeit auf dem Pi): `state_coordinator` schaltet die Detektoren
+über `/perception/*_enable` ein und aus. Gesten und Sprache laufen nur in den Grundpositionen (und den
+Positionswechseln dazwischen), die Knochenerkennung nur während der Suche bis zur Berührung; sonst ist
+alles aus. Ausgeschaltete Detektoren behalten ihr Modell geladen. Zum Testen:
+`ros2 topic echo /perception/bone_enable`; alles dauerhaft an mit `switch_perception: false` in
+`core.yaml`. Ein Detektor, der allein (ohne `state_coordinator`) läuft, ist immer eingeschaltet.
 
 **Such-Vorgang:** 180° drehen → 2 s stillstehen und scannen (Knochen in ≥ 3 Bildern = gefunden,
 sonst 1 m vor und neu scannen) → auf den Knochen drehen, bis `bearing` < 4° → darauf zufahren und
@@ -272,6 +280,10 @@ der Ersatz schaltet die passenden Knöpfe frei. «Log» zeigt die Ausgabe des Pr
 | Knochen-Taster | – | «Simuliert»: Berührung im Feld · «Knopf»: von Hand |
 | `state_coordinator` | Zustandsautomat | «Manuell»: einzelne `RobotCommand`s (MOVE, TURN, POSTURE, SIGNAL …) von Hand senden |
 | `command_coordinator` | mit `odom_source: mcu` am virtuellen Mikrocontroller | «Manuell»: Mikrocontroller direkt fahren (Pfeile / WASD), LED und Buzzer schalten |
+
+Ein graues **«aus»** neben einem Node heisst: der `state_coordinator` hat ihn im aktuellen Zustand
+abgeschaltet. Das gilt auch für die Ersatz-Nodes: Gesten- und Sprach-Knöpfe sind dann durchgestrichen
+und werden verworfen, und der simulierte `bone_detector` meldet nichts.
 
 Im Spielfeld: Klick setzt den Knochen, Shift+Klick fügt einen hinzu. Braun = wahre Position,
 blau = was der Roboter aus `/odom` glaubt (der Unterschied ist der Odometrie-Fehler), rot = Erkennungen.
