@@ -146,7 +146,11 @@ class BoneDetector(Node):
         self.set_enabled(True)
         if self.p['enable_topic']:
             self.create_subscription(Bool, self.p['enable_topic'], lambda m: self.set_enabled(m.data), ENABLE_QOS)
-        self.create_timer(1.0 / max(self.p['max_rate'], 0.1), self.step)
+        # Check often and limit the rate in step(): a timer with the period 1 / max_rate would only
+        # start on that grid (5 Hz: a 490 ms inference -> next start after 600 ms).
+        self.min_period = 1.0 / max(self.p['max_rate'], 0.1)
+        self.last_start = -self.min_period
+        self.create_timer(0.02, self.step)
         self.get_logger().info(
             f'bone_detector ready: {os.path.basename(path)} '
             f'({self.model.input_w}x{self.model.input_h}, classes {self.model.names}) '
@@ -169,9 +173,11 @@ class BoneDetector(Node):
         self.latest = msg           # keep only the newest frame
 
     def step(self):
-        msg, self.latest = self.latest, None
-        if msg is None:
+        now = time.monotonic()
+        if self.latest is None or now - self.last_start < self.min_period:
             return
+        self.last_start = now
+        msg, self.latest = self.latest, None
         frame = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
         if self.p['flip_horizontal']:
             frame = cv2.flip(frame, 1)
