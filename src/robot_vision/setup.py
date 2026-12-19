@@ -33,6 +33,7 @@ setup(
             'frame_saver = robot_vision.frame_saver:main',
             'bone_detector = robot_vision.bone_detector:main',
             'gesture_detector = robot_vision.gesture_detector:main',
+            'vlc_streamer = robot_vision.vlc_streamer:main',
         ],
     },
 )

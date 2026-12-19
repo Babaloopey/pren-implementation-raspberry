@@ -153,12 +153,22 @@ commands_20261127_101500.log    10:15:03.121  RECV  #14 TURN 3.142
                                 10:15:06.272  DONE  #14 TURN +3.142 (3.15 s)
 ```
 
+## Kamerabild in VLC ansehen
+
+```bash
+ros2 run robot_vision vlc_streamer
+```
+
+In VLC *Medien → Netzwerkstream öffnen*: `tcp://<PI-IP>:8888`. Der Node läuft nicht automatisch mit und
+rechnet nur, solange jemand zuschaut (~20 % eines Kerns, 640×360 mit 10 fps, ein Zuschauer). Der Stream
+hat kein Passwort: Jeder im selben Netzwerk kann ihn öffnen.
+
 ## GPIO-Belegung (BCM)
 
 | Node | Standard-Pin | Parameter |
 |---|---|---|
 | `bone_button_driver` | 17 | `gpio_pin` |
-| `search_button_driver` | 23 | `gpio_pin` |
+| `search_button_driver` | 26 | `gpio_pin` |
 | `speaker_driver` (Buzzer) | 22 | `gpio_pin` |
 | `led_driver` | 27 | `gpio_pin` |
 

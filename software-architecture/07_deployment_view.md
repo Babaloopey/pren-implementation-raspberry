@@ -11,7 +11,7 @@ ros2 launch robot_core robot.launch.py          # alle Nodes; Teile weglassen z.
 
 | Rechner | Software | Hardware |
 |---|---|---|
-| Raspberry Pi 4 | alle ROS-2-Nodes, Modelle in `robot_vision/models`, `robot_audio/models` | Kamera (CSI), MV7+ (USB), GPIO (BCM): Such-Taster 23, Knochen-Taster 17, LED 27, Buzzer 22 |
+| Raspberry Pi 4 | alle ROS-2-Nodes, Modelle in `robot_vision/models`, `robot_audio/models` | Kamera (CSI), MV7+ (USB), GPIO (BCM): Such-Taster 26, Knochen-Taster 17, LED 27, Buzzer 22 |
 | Mikrocontroller (Pico) | Motorregelung, Odometrie (Team ET) | Motoren, Encoder; Notfall-Taster trennt den Motorstrom |
 
 ## Simulator (Laptop) {#_infrastruktur_simulator}

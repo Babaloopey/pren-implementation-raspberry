@@ -8,7 +8,7 @@ from .polled_button import PolledButton
 class SearchButtonDriver(Node):
     def __init__(self):
         super().__init__('search_button_driver')
-        self.declare_parameter('gpio_pin', 23)  # BCM pin number (bone button uses 17)
+        self.declare_parameter('gpio_pin', 26)  # BCM pin number (bone button uses 17)
         pin = self.get_parameter('gpio_pin').value
 
         self.publisher_ = self.create_publisher(Bool, '/perception/search_contact', 10)
