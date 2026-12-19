@@ -111,7 +111,7 @@ class BoneDetector(Node):
             ('conf_threshold', 0.5),
             ('iou_threshold', 0.45),
             ('max_rate', 5.0),               # Hz, inference rate limit (Pi 4, 640x640 alone: 2.4 Hz)
-            ('num_threads', 4),
+            ('num_threads', 3),              # 4 is slower on the Pi as soon as other nodes need a core
             ('flip_horizontal', False),      # experiments used a mirrored webcam image
             # camera model: Pi Camera Module 3, 75 deg diagonal FOV (Module 3 Wide: 120 deg)
             ('dfov_deg', 75.0),

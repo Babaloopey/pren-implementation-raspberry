@@ -39,6 +39,8 @@ class YoloOnnx:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = int(num_threads)
         opts.inter_op_num_threads = 1
+        # idle threads sleep instead of busy-waiting: leaves CPU time for the other nodes on the Pi
+        opts.add_session_config_entry('session.intra_op.allow_spinning', '0')
         opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         self.session = ort.InferenceSession(model_path, opts, providers=['CPUExecutionProvider'])
         inp = self.session.get_inputs()[0]

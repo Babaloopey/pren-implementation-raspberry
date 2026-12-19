@@ -14,8 +14,9 @@ bone_detector:
     image_topic: /camera/image_raw     # straight from camera_driver (no image_processor)
     conf_threshold: 0.5
     iou_threshold: 0.45
-    max_rate: 5.0                      # Hz; 640 px YOLO26n on a Pi 5 needs roughly 150-300 ms
-    num_threads: 4
+    max_rate: 5.0                      # Hz, upper limit
+    num_threads: 3                     # Pi 4 with a load like the other nodes (no busy-waiting):
+                                       # 2 -> 325 ms, 3 -> 293 ms, 4 -> 313 ms per image
     flip_horizontal: false
     # --- camera: Raspberry Pi Camera Module 3 (standard lens) ---
     dfov_deg: 75.0                     # diagonal field of view (Module 3 Wide: 120.0)

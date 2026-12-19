@@ -122,7 +122,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--image')
     ap.add_argument('--runs', type=int, default=30)
-    ap.add_argument('--threads', type=int, default=4, help='onnxruntime threads for YOLO (node: num_threads)')
+    ap.add_argument('--threads', type=int, default=3, help='onnxruntime threads for YOLO (node: num_threads)')
     ap.add_argument('--only', choices=['yolo', 'gestures', 'voice'])
     a = ap.parse_args()
 
