@@ -21,6 +21,7 @@ Publishes:
 """
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import cv2
 import mediapipe as mp
@@ -112,6 +113,9 @@ class GestureDetector(Node):
         self.set_enabled(True)
         if self.p['enable_topic']:
             self.create_subscription(Bool, self.p['enable_topic'], lambda m: self.set_enabled(m.data), ENABLE_QOS)
+        # The pose runs in its own thread next to the hands (MediaPipe releases the GIL): on the Pi 4
+        # 237 instead of 274 ms per image. step() waits for both, so they always belong together.
+        self.pose_thread = ThreadPoolExecutor(max_workers=1, thread_name_prefix='pose')
         self.create_timer(1.0 / max(self.p['max_rate'], 0.1), self.step)
         self.get_logger().info(f'gesture_detector ready on {self.p["image_topic"]} (SITZ / PLATZ / AUF / TRICK)')
 
@@ -161,15 +165,16 @@ class GestureDetector(Node):
                             data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
 
         t0 = time.perf_counter()
-        pose_ms = 0.0
+        pose_job, pose_ms = None, 0.0
         if self.frame_no % max(1, self.p['pose_every_n']) == 0 or self.frame_no == 1:
-            pose_result = self.pose.detect_for_video(mp_image, ts)
-            self.logic.update_pose(mediapipe_persons(pose_result, w, h), w, h)
-            pose_ms = (time.perf_counter() - t0) * 1000
+            pose_job = self.pose_thread.submit(self.detect_pose, mp_image, ts)
 
-        t1 = time.perf_counter()
         result = self.recognizer.recognize_for_video(mp_image, ts)
-        hands_ms = (time.perf_counter() - t1) * 1000
+        hands_ms = (time.perf_counter() - t0) * 1000
+
+        if pose_job is not None:
+            pose_result, pose_ms = pose_job.result()
+            self.logic.update_pose(mediapipe_persons(pose_result, w, h), w, h)
 
         current, hands = self.logic.update_hands(result, w, h)
         stable = self.logic.stabilize(current)
@@ -192,6 +197,12 @@ class GestureDetector(Node):
         if self.debug_pub is not None:
             self.publish_debug(frame, hands, stable, msg.header)
 
+    def detect_pose(self, mp_image, ts):
+        """Runs in pose_thread. Returns (result, duration in ms)."""
+        t0 = time.perf_counter()
+        result = self.pose.detect_for_video(mp_image, ts)
+        return result, (time.perf_counter() - t0) * 1000
+
     def publish_debug(self, frame, hands, stable, header):
         img = frame.copy()
         h, w = img.shape[:2]
@@ -213,6 +224,7 @@ class GestureDetector(Node):
         self.debug_pub.publish(out)
 
     def destroy_node(self):
+        self.pose_thread.shutdown()          # waits for a running pose before its model is closed
         self.recognizer.close()
         self.pose.close()
         super().destroy_node()
