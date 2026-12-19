@@ -27,6 +27,7 @@ import math
 import rclpy
 import rclpy.executors
 from nav_msgs.msg import Odometry
+from rclpy.experimental import EventsExecutor
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from robot_interfaces.msg import (BoneDetection, BoneDetectionArray, CommandStatus, Gesture,
@@ -201,7 +202,10 @@ def main(args=None):
     node = None
     try:
         node = StateCoordinator()
-        rclpy.spin(node)
+        # the default executor (rclpy.spin) needs 2-4x the CPU time on the Pi 4
+        executor = EventsExecutor()
+        executor.add_node(node)
+        executor.spin()
     except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
         pass
     finally:
