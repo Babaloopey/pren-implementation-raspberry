@@ -93,7 +93,7 @@ def bench_gestures(img, runs):
         running_mode=mode, num_hands=2))
     pose = vision.PoseLandmarker.create_from_options(vision.PoseLandmarkerOptions(
         base_options=mpp.BaseOptions(model_asset_path=os.path.join(VMODELS, 'pose_landmarker_lite.task')),
-        running_mode=mode, num_poses=2))
+        running_mode=mode, num_poses=1))
     ts = [0]
 
     def nxt():

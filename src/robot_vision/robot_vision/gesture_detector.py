@@ -57,7 +57,10 @@ class GestureDetector(Node):
             ('max_rate', 15.0),             # Hz; the vote window (history_length) is in frames
             ('process_width', 640),          # downscale before inference (0 = keep size)
             ('pose_every_n', 2),             # pose only every n-th frame, box reused in between
-            ('num_poses', 2),                # the largest person is used
+            # MediaPipe searches the whole image again in every frame while it sees fewer persons/hands
+            # than allowed here. Pi 4, one person visible: 2 poses -> 217 ms, 1 pose -> 99 ms.
+            ('num_poses', 1),                # > 1: the largest person is used
+            ('num_hands', 2),                # 1 is faster (278 -> 97 ms), but can stick to the resting hand
             ('pose_conf', 0.5),
             ('flip_horizontal', False),      # poc.py mirrored the webcam; the robot camera is not mirrored
             ('hand_detection_conf', 0.5),
@@ -76,7 +79,7 @@ class GestureDetector(Node):
             vision.GestureRecognizerOptions(
                 base_options=mp_python.BaseOptions(model_asset_path=self.p['gesture_model_path']),
                 running_mode=vision.RunningMode.VIDEO,
-                num_hands=2,
+                num_hands=self.p['num_hands'],
                 min_hand_detection_confidence=self.p['hand_detection_conf'],
                 min_hand_presence_confidence=0.5,
                 min_tracking_confidence=0.5,

@@ -115,7 +115,7 @@ alles aus. Ausgeschaltete Detektoren behalten ihr Modell geladen. Zum Testen:
 `ros2 topic echo /perception/bone_enable`; alles dauerhaft an mit `switch_perception: false` in
 `core.yaml`. Ein Detektor, der allein (ohne `state_coordinator`) läuft, ist immer eingeschaltet.
 
-**Such-Vorgang:** 180° drehen → 2 s stillstehen und scannen (Knochen in ≥ 3 Bildern = gefunden,
+**Such-Vorgang:** 180° drehen → 3 s stillstehen und scannen (Knochen in ≥ 3 Bildern = gefunden,
 sonst 1 m vor und neu scannen) → auf den Knochen drehen, bis `bearing` < 4° → darauf zufahren und
 nachlenken, bis der Knochen «nahe» ist → Kopf senken → langsam vor, bis der Knochen-Taster auslöst →
 bellen → zum Start drehen und zurückfahren (aus `/odom`) → Sitzposition, beim Verlassen bellen → Sitzen.
@@ -314,7 +314,7 @@ Logs (`states_*.log`, `commands_*.log`) landen im Ordner `logs/` des Repos.
 | «⚠ Mikrofon liefert Stille» | Mikrofon stummgeschaltet (Taste oder Windows), oder anderes Mikrofon wählen: `--list`, `--mic N` |
 | Ereignis «Automat: … ignored in STEHEN» | Befehl ist in diesem Zustand laut Diagramm nicht erlaubt; die Zeile über den Taster-Knöpfen sagt, was gilt |
 | Sprache: Balken bleiben unter der roten Schwelle | leiser/anders sprechen ändert viel; Schwellen in `src/robot_audio/config/voice.yaml` (`thresholds`) |
-| Geste wird nicht stabil | Hand ~0.5 s ruhig halten (6 von 10 Bildern); SITZ: offene Hand vor der Brust, Schultern im Bild |
+| Geste wird nicht stabil | Hand ~1.5 s ruhig halten (4 von 6 Bildern); SITZ: offene Hand vor der Brust, Schultern im Bild |
 
 **Erkenntnis aus dem Simulator:** Eine geradeaus blickende Kamera auf 25 cm Höhe sieht den Boden erst
 ab ~0.66 m. Deshalb gilt der Knochen als «nahe», wenn er im untersten 5 % des Bildes ist (~0.75 m), und
@@ -394,7 +394,7 @@ python3 tools/benchmark.py --threads 2 --only yolo
 ```
 
 Richtwerte: openWakeWord muss klar unter 80 ms pro Block liegen (sonst verpasst die Sprache Wörter).
-Gesten brauchen ≥ 10 fps für die 6-von-10-Abstimmung. Für die Knochen reichen 2–5 Hz.
+Gesten: ~3 Bilder/s auf dem Pi 4 genügen für die 4-von-6-Abstimmung (~1.5 s halten). Für die Knochen reichen 2–5 Hz.
 Auf dem PC: YOLO 640 ≈ 67 ms, Gesten ≈ 32 ms pro Bild, Sprache ≈ 11 ms.
 
 **2. Alles zusammen laufen lassen** (`ros2 launch robot_core robot.launch.py`). Jeder

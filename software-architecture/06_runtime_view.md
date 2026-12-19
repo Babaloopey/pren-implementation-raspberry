@@ -19,7 +19,7 @@ Das Bild hat drei Teile, von oben nach unten:
   System ausschalten. Alle diese Befehle gelten in jeder Grundposition.
 * **Grundpositionen:** Stehen, Sitzen, Liegen, gewechselt über SITZ (Geste/Sprache), PLATZ und AUF
   (Geste). Jeder Wechsel quittiert mit Ton + LED.
-* **Such-Vorgang:** Drehen 180° → Scannen (2 s) → ausrichten → anfahren → Kopf senken → bis zur
+* **Such-Vorgang:** Drehen 180° → Scannen (3 s) → ausrichten → anfahren → Kopf senken → bis zur
   Berührung vorfahren → bellen → zum Start drehen → zurückfahren → hinsetzen (beim Verlassen bellen).
   Nicht gefunden: 1 m vor und neu scannen. Nach 2 Minuten: an Ort hinsetzen.
 
@@ -58,7 +58,7 @@ sequenceDiagram
     participant MCU as Mikrocontroller
     participant HW as LED / Buzzer
     Cam->>G: /camera/image_raw (10 fps)
-    Note over G: Geste in 6 von 10 Bildern
+    Note over G: Geste in 4 von 6 Bildern
     G->>S: /perception/gestures: SITZ
     Note over S: STEHEN → SITZPOSITION_EINNEHMEN
     S->>C: RobotCommand SIGNAL ACK
@@ -81,7 +81,7 @@ sequenceDiagram
     Note over S: SUCH → Knochen an, Gesten + Sprache aus
     S-->>B: /perception/bone_enable true
     S->>C: TURN 180° (wartet auf CommandStatus)
-    loop Scannen 2 s
+    loop Scannen 3 s
         B->>S: /perception/bone_position (bearing, score)
     end
     Note over S: Knochen in ≥ 3 Bildern → ausrichten

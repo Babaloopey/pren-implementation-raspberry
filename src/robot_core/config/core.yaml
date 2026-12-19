@@ -16,7 +16,7 @@ state_coordinator:
     scan_step: 1.0                     # "1m bewegt"
     bark_duration: 2.0                 # "Bellen beendet"
     # --- search tuning ---
-    scan_duration: 2.0
+    scan_duration: 3.0
     scan_min_hits: 3
     max_search_distance: 5.0
     align_tolerance_deg: 4.0

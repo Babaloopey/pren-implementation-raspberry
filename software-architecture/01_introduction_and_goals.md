@@ -21,7 +21,7 @@ Laptop oder als **Hardware-in-the-Loop** (echter Pi mit Sensoren, simulierter Mi
 |---|---|---|
 | 1 | **Zuverlässige Erkennung und Quittierung** | Jeder erkannte Befehl wird quittiert; falsche oder unzulässige Befehle lösen nichts aus. |
 | 2 | **Testbarkeit ohne Hardware** | Jeder Node kann im Simulator einzeln echt laufen oder durch Knöpfe/Simulation ersetzt werden. |
-| 3 | **Echtzeitfähigkeit auf dem Raspberry Pi** | Sprache in Echtzeit (80-ms-Blöcke ohne Verlust), Gesten ≥ 10 Bilder/s, Suche ≥ 1 Bild/s. |
+| 3 | **Echtzeitfähigkeit auf dem Raspberry Pi** | Sprache in Echtzeit (80-ms-Blöcke ohne Verlust), Gesten ≥ 3 Bilder/s, Suche ≥ 1 Bild/s. |
 | 4 | **Autonomie** | Alles läuft lokal auf dem Roboter, ohne Netzwerk oder Cloud. |
 
 ## Stakeholder {#_stakeholder}

@@ -243,7 +243,7 @@
             <mxPoint x="-17" y="8" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="t6Dnw51W-JH3lTIVm_f3-58" parent="1" style="html=1;align=center;verticalAlign=top;rounded=1;absoluteArcSize=1;arcSize=10;dashed=0;whiteSpace=wrap;" value="Scannen&lt;div&gt;----------------------------------&lt;/div&gt;&lt;div&gt;do / 2 s stillstehen&lt;/div&gt;" vertex="1">
+        <mxCell id="t6Dnw51W-JH3lTIVm_f3-58" parent="1" style="html=1;align=center;verticalAlign=top;rounded=1;absoluteArcSize=1;arcSize=10;dashed=0;whiteSpace=wrap;" value="Scannen&lt;div&gt;----------------------------------&lt;/div&gt;&lt;div&gt;do / 3 s stillstehen&lt;/div&gt;" vertex="1">
           <mxGeometry height="60" width="140" x="980" y="2060" as="geometry" />
         </mxCell>
         <mxCell id="t6Dnw51W-JH3lTIVm_f3-59" edge="1" parent="1" source="t6Dnw51W-JH3lTIVm_f3-61" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="t6Dnw51W-JH3lTIVm_f3-67" value="">
