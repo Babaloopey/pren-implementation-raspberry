@@ -8,12 +8,19 @@ sensor libcamera uses (measured on the Pi): up to 1600x900 only the middle 67 % 
 (sensor mode 1536x864), from 1920x1080 the full field of view (2304x1296) that dfov_deg in
 vision.yaml and the "bone is near" distances are based on. The image is scaled down while it is
 still NV12, the colour conversion then only handles the small image.
+
+Without a working camera the node exits; perception.launch.py then starts it again (respawn).
 """
+import os
+import time
+
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
 import cv2
+
+MAX_GAP_S = 5.0         # no image for this long -> exit, so that the launch file restarts the node
 
 
 class CameraDriver(Node):
@@ -45,7 +52,8 @@ class CameraDriver(Node):
         self.cap = cv2.VideoCapture(gst_pipeline, cv2.CAP_GSTREAMER)
 
         if not self.cap.isOpened():
-            self.get_logger().error('GStreamer-Pipeline konnte nicht geöffnet werden!')
+            self.give_up('GStreamer-Pipeline konnte nicht geöffnet werden!')
+        self.last_frame = time.monotonic()
 
         # read() wartet auf das nächste Bild; der Timer läuft doppelt so schnell wie die Kamera,
         # damit ein fertiges Bild nicht liegen bleibt
@@ -57,12 +65,19 @@ class CameraDriver(Node):
     def timer_callback(self):
         ret, frame = self.cap.read()
         if ret:
+            self.last_frame = time.monotonic()
             msg = self.bridge.cv2_to_imgmsg(frame, encoding='bgr8')
             msg.header.stamp = self.get_clock().now().to_msg()
             msg.header.frame_id = 'camera_frame'
             self.publisher_.publish(msg)
         else:
-            self.get_logger().warn('Kein Frame von der Kamera erhalten.')
+            self.get_logger().warn('Kein Frame von der Kamera erhalten.', throttle_duration_sec=1.0)
+            if time.monotonic() - self.last_frame > MAX_GAP_S:
+                self.give_up(f'Seit {MAX_GAP_S:.0f} s kein Bild von der Kamera.')
+
+    def give_up(self, reason):
+        self.get_logger().error(f'{reason} camera_driver wird beendet.')
+        os._exit(1)             # no clean-up: releasing a broken camera can block forever
 
     def destroy_node(self):
         if self.cap.isOpened():
