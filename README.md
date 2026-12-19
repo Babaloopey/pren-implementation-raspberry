@@ -1,10 +1,13 @@
 # PREN Hunde-Roboter – ROS 2 (Raspberry Pi)
 
-ROS 2 Jazzy auf Ubuntu 24.04, Raspberry Pi.
+ROS 2 Jazzy auf Ubuntu 24.04, Raspberry Pi 4 (8 GB).
+
+**Nur bedienen?** Die Kurzanleitung mit allen Befehlen ist [Raspberry-introduction.md](Raspberry-introduction.md).
+Der Aufbau der Software steht in [software-architecture](software-architecture/README.md).
 
 | Paket | Inhalt |
 |---|---|
-| `robot_vision` | `camera_driver`, `bone_detector`, `gesture_detector`, `frame_saver` |
+| `robot_vision` | `camera_driver`, `bone_detector`, `gesture_detector`, `frame_saver`, `vlc_streamer` |
 | `robot_audio` | `microphone_driver`, `voice_command_detector` |
 | `robot_gpio` | `search_button_driver`, `bone_button_driver`, `led_driver`, `speaker_driver` |
 | `robot_core` | `state_coordinator` (Zustandsautomat), `command_coordinator`, `topic_debugger` |
@@ -63,7 +66,7 @@ def on_gesture(msg):
     if msg.command == Gesture.TRICK: ...
 ```
 
-* **Gesten** werden **einmal** gesendet, sobald sie in 6 der letzten 10 Frames erkannt wurden;
+* **Gesten** werden **einmal** gesendet, sobald sie in 4 der letzten 6 Frames erkannt wurden;
   erneut erst, nachdem die Geste weg war. `confidence` = Anteil zustimmender Frames.
 * **Sprache**: ein Befehl pro erkanntem Wort, `confidence` = openWakeWord-Score.
   Für «Kunststück» gibt es noch kein Sprachmodell (als Geste: Daumen hoch).
@@ -155,13 +158,16 @@ commands_20261127_101500.log    10:15:03.121  RECV  #14 TURN 3.142
 
 ## Kamerabild in VLC ansehen
 
+Während das Programm läuft, in einem zweiten Terminal auf dem Pi:
+
 ```bash
 ros2 run robot_vision vlc_streamer
 ```
 
 In VLC *Medien → Netzwerkstream öffnen*: `tcp://<PI-IP>:8888`. Der Node läuft nicht automatisch mit und
 rechnet nur, solange jemand zuschaut (~20 % eines Kerns, 640×360 mit 10 fps, ein Zuschauer). Der Stream
-hat kein Passwort: Jeder im selben Netzwerk kann ihn öffnen.
+hat kein Passwort: Jeder im selben Netzwerk kann ihn öffnen. Schritt für Schritt und Fehlersuche:
+[Raspberry-introduction.md](Raspberry-introduction.md#kamerabild-in-vlc-ansehen).
 
 ## GPIO-Belegung (BCM)
 
@@ -196,10 +202,13 @@ z. B. `ros2 run robot_gpio search_button_driver --ros-args -p gpio_pin:=24`.
 ```bash
 sudo apt install ros-jazzy-cv-bridge ros-jazzy-tf2-ros ros-jazzy-rosidl-default-generators \
                  python3-opencv python3-numpy python3-scipy libportaudio2 \
-                 python3-gpiozero python3-lgpio libgles2 libegl1   # libGLES/EGL: MediaPipe braucht sie
+                 python3-gpiozero python3-lgpio libgles2 libegl1 \
+                 gstreamer1.0-libcamera gstreamer1.0-tools gstreamer1.0-plugins-good \
+                 gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly
+# libGLES/EGL: MediaPipe; GStreamer: Kamera und vlc_streamer
 # pip-Pakete (Ubuntu 24.04 schützt das System-Python -> --break-system-packages
 # oder ein venv mit --system-site-packages, aus dem auch colcon/ros2 gestartet wird)
-pip install --break-system-packages onnxruntime mediapipe sounddevice
+pip install --break-system-packages onnxruntime mediapipe==0.10.18 sounddevice
 # openwakeword hängt von tflite-runtime ab, das es für Python 3.12 nicht gibt -> ohne deps:
 pip install --break-system-packages --no-deps openwakeword
 pip install --break-system-packages scikit-learn tqdm requests
@@ -208,6 +217,8 @@ python3 -c "import openwakeword.utils as u; u.download_models()"
 ```
 
 Hinweise:
+* MediaPipe auf 0.10.18 lassen: Neuere Versionen (1.2.3) brauchen AES-Befehle, die dem Pi 4 fehlen, und
+  stürzen beim Start ab.
 * `numpy` muss < 2 bleiben, wenn `cv_bridge` aus apt kommt. Falls pip numpy 2 installiert:
   `pip install --break-system-packages "numpy<2"`.
 * gpiozero braucht auf dem Pi 5 das Backend `lgpio` (RPi.GPIO funktioniert dort nicht).
@@ -218,8 +229,8 @@ Hinweise:
 ## Build und Start
 
 ```bash
-cd ~/pren-implementation-raspberry
-colcon build --symlink-install          # baut robot_interfaces zuerst (Abhängigkeit)
+cd ~/ros2_ws                            # dieses Repository
+colcon build --symlink-install --packages-skip robot_sim    # der Simulator wird auf dem Pi nicht gebraucht
 source install/setup.bash
 
 ros2 launch robot_core robot.launch.py                   # ALLES: Erkennung + GPIO + Verhalten
@@ -234,7 +245,10 @@ ros2 run robot_gpio bone_button_driver
 ros2 run robot_gpio led_driver
 ros2 run robot_gpio speaker_driver
 ros2 run robot_core topic_debugger                       # zeigt alle Topics in der Konsole
+ros2 run robot_vision frame_saver                        # Enter speichert ein Kamerabild in ~/saved_frames
 ```
+
+Stürzt `camera_driver` ab oder liefert die Kamera 5 s lang kein Bild, startet ihn das Launch-File nach 2 s neu.
 
 Prüfen:
 
@@ -331,7 +345,7 @@ ab ~0.66 m. Deshalb gilt der Knochen als «nahe», wenn er im untersten 5 % des 
 nach «Kopf senken» fährt der Hund bis zu 1 m blind weiter (`near_bottom_frac`, `touch_max_distance`).
 Mit der echten Kamerahöhe neu prüfen: `docker compose run --rm --service-ports sim ros2 launch robot_sim sim.launch.py camera_height:=0.18`.
 
-## Hardware-in-the-Loop: Raspberry Pi + Laptop (Variante B)
+## Hardware-in-the-Loop: Raspberry Pi + Laptop
 
 Die **echten Roboter-Nodes laufen auf dem Pi** (Pi-Kamera, MV7, Taster, LED, Buzzer, Erkennung,
 `state_coordinator`, `command_coordinator`). Der **Laptop simuliert nur, was noch fehlt**: den
@@ -389,8 +403,6 @@ Weiterhin möglich: Gesten/Sprache auf «Knöpfe» stellen (dann den Node auf de
 * «Neustart» im GUI setzt nur die Simulation zurück; `state_`/`command_coordinator` auf dem Pi laufen
   weiter. Für einen sauberen Start `tools/pi_hil.sh` auf dem Pi neu starten.
 * Debug-Bilder der Pi-Kamera werden nicht übertragen (zu gross fürs WLAN).
-* Getestet mit einem zweiten Container als «Pi» (Router-zu-Router-Verbindung, Suchlauf über das Netz,
-  Logs über `/rosout`), noch nicht mit einem echten Pi im WLAN.
 
 ## Performance prüfen
 
@@ -405,28 +417,36 @@ python3 tools/benchmark.py --threads 2 --only yolo
 
 Richtwerte: openWakeWord muss klar unter 80 ms pro Block liegen (sonst verpasst die Sprache Wörter).
 Gesten: ~3 Bilder/s auf dem Pi 4 genügen für die 4-von-6-Abstimmung (~1.5 s halten). Für die Knochen reichen 2–5 Hz.
-Auf dem PC: YOLO 640 ≈ 67 ms, Gesten ≈ 32 ms pro Bild, Sprache ≈ 11 ms.
+Auf dem Pi 4, jedes Modell allein: YOLO 640×384 ≈ 290 ms (3 Threads), Hände ≈ 190–280 ms, Pose ≈ 100 ms,
+Sprache ≈ 24 ms.
 
 **2. Alles zusammen laufen lassen** (`ros2 launch robot_core robot.launch.py`). Jeder
 Erkennungs-Node schreibt alle 10 s eine Zeile:
 
 ```
-[bone_detector]          perf: 4.9 Hz processed, 21 frames skipped | infer 182/240 ms | latency 230/301 ms
-[gesture_detector]       perf: 9.8 Hz processed, 190 frames skipped | total 95/140 ms | hands 60/90 ms | pose 70/95 ms | latency 120/180 ms
+[bone_detector]          perf: 2.6 Hz processed, 11 frames skipped | infer 381/414 ms | latency 497/584 ms
+[gesture_detector]       perf: 3.5 Hz processed, 35 frames skipped | total 215/380 ms | hands 211/369 ms | pose 168/370 ms | latency 287/442 ms
 [voice_command_detector] perf: 12.5 chunks/s (realtime 12.5), predict 25/40 ms of 80 ms, 0 dropped, backlog 0
 ```
 
-* **Hz processed** unter `max_rate` → die CPU schafft es nicht.
+* Die Knochen- und Gestenwerte oben sind auf dem Pi 4 gemessen und normal: ~2.5 Hz bei den Knochen, ~3.5 Hz
+  bei Gesten mit Händen im Bild (bis 5 Hz ohne). `max_rate` ist nur die Obergrenze.
+* **a/b ms** = Mittel / Maximum. Hände und Pose laufen gleichzeitig, `total` ist deshalb kleiner als die Summe.
+* **frames skipped** ist normal: Die Kamera liefert 10 Bilder pro Sekunde, mehr als die Erkennung schafft.
 * **latency** = Zeit von der Bildaufnahme bis zum Ergebnis (auch `ros2 topic delay /perception/bone_position`).
 * Bei der Sprache müssen **chunks/s ≈ 12.5** und **dropped = 0** sein.
 
 **3. System beobachten:** `htop` (CPU pro Prozess), `vcgencmd measure_temp` und `vcgencmd get_throttled`.
-`throttled=0x0` ist gut, alles andere heisst Überhitzung oder zu schwaches Netzteil (Pi 5: 5 A).
+`throttled=0x0` ist gut, alles andere heisst Überhitzung oder zu schwaches Netzteil (Pi 4: 5.1 V / 3 A).
 
-**Stellschrauben, falls es nicht reicht:** `max_rate` der Detektoren senken; `process_width: 480`
-und `pose_every_n: 3` bei den Gesten; das 320er-YOLO-Modell (`-p model_path:=...bone_recognition_320.onnx`,
-liegt in `PythonProject/personenerkennung_abstandserkennung_objekterkennung/yolo/models/`); `num_threads` anpassen; `fps` des
-`camera_driver` senken.
+**Stellschrauben in `vision.yaml`, falls es nicht reicht:**
+* Gesten schneller: `num_hands: 1` (ca. doppelt so schnell, kann aber an der ruhenden Hand hängen bleiben) oder
+  `pose_every_n: 3`.
+* Gesten zuverlässiger statt schneller: `enter_votes` erhöhen (mehr übereinstimmende Bilder nötig).
+* Weniger Last: `max_rate` der Detektoren senken.
+* Knochen: `num_threads: 3` ist auf dem Pi 4 gemessen am schnellsten. Ein 320er-Modell ist schneller, erkennt
+  Knochen aber schlecht.
+* Auflösung der Kamera nicht unter `capture_width: 1920` senken, sonst wird nur die Bildmitte verwendet.
 
 ## Modelle
 
