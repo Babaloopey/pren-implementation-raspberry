@@ -1,0 +1,25 @@
+<!-- Style for the PDF export (tools/export_docs_pdf.ps1): renders Mermaid, A4 pages, tables. -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  // pandoc writes <pre class="mermaid"><code>...</code></pre>; mermaid needs the plain text
+  document.querySelectorAll('pre.mermaid').forEach(p => { p.textContent = p.textContent; });
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral', flowchart: { htmlLabels: true } });
+  await mermaid.run({ querySelector: 'pre.mermaid' });
+});
+</script>
+<style>
+  @page { size: A4; margin: 15mm; }
+  body { max-width: none; margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.4; }
+  h1 { break-before: page; font-size: 18pt; } h2 { font-size: 14pt; }
+  header#title-block-header h1 { break-before: auto; font-size: 24pt; }
+  nav#TOC { break-after: page; }
+  img, svg { max-width: 100%; height: auto; }
+  table { display: table !important; overflow: visible !important; table-layout: auto; border-collapse: collapse; width: 100%; font-size: 8.5pt; margin: 8px 0; }
+  td, th { overflow-wrap: anywhere; } td code { font-size: 8pt; }
+  th, td { border: 1px solid #bbb; padding: 3px 6px; vertical-align: top; }
+  th { background: #f0f0f0; }
+  code { font-size: 9pt; } pre { white-space: pre-wrap; }
+  pre.mermaid { background: none; border: 0; text-align: center; }
+  tr, img, pre.mermaid { break-inside: avoid; }
+</style>

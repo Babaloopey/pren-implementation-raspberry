@@ -4,9 +4,9 @@ Top level (diagram "Hunde-Roboter"):
   Startzustand --System bereit--> Grundpositionen.Stehen
   Grundpositionen --voice HIER--> Vorwaerts 30 cm -> Drehen 180 -> Vorwaerts 30 cm -> Drehen 180 -> Stehen
   Grundpositionen --voice SUCH / search button--> Suche --done / 2 min--> Sitzen
-  Stehen --voice BRAV--> Brav machen --done / 1 min--> Stehen
-  Liegen --Kunststueck (gesture TRICK = thumbs up)--> Kunststueck machen --done / 1 min--> Stehen
-  Sitzen --System ausschalten--> Ausschalten --> end
+  Grundpositionen --voice BRAV--> Brav machen --done / 1 min--> Stehen
+  Grundpositionen --Kunststueck (gesture TRICK = thumbs up)--> Kunststueck machen --done / 1 min--> Stehen
+  Grundpositionen --System ausschalten--> Ausschalten --> end
 
 Grundpositionen (diagram "Grundpositionen"):
   Stehen --SITZ (gesture/voice)--> Sitzposition einnehmen --> Sitzen
@@ -80,7 +80,7 @@ DEFAULTS = dict(
     hier_distance=0.30,          # m, "30cm bewegt"
     search_timeout=120.0,        # s, "2 Minuten abgelaufen"
     behavior_timeout=60.0,       # s, "1 Minute abgelaufen" (Brav, Kunststueck)
-    scan_duration=2.0,           # s standing still per scan
+    scan_duration=3.0,           # s standing still per scan
     scan_min_hits=3,             # frames with a bone needed for "Knochen gefunden"
     scan_step=1.0,               # m, "1m bewegt"
     max_search_distance=5.0,     # m from the start, no 1 m steps beyond (added)
@@ -90,7 +90,7 @@ DEFAULTS = dict(
     min_angular=0.15,            # rad/s, below that the robot doesn't turn at all
     approach_speed=0.15,         # m/s towards the bone
     touch_speed=0.05,            # m/s for the last bit with the head down
-    touch_max_distance=0.40,     # m without contact -> missed (added)
+    touch_max_distance=1.0,      # m without contact -> missed (added); covers the camera's blind zone
     lost_timeout=2.0,            # s without bone while aligning/approaching (added)
     bark_duration=2.0,           # s, "Bellen beendet"
     start_tolerance=0.10,        # m, "beim Startfeld angelangt" (no move when closer)
@@ -100,6 +100,24 @@ DEFAULTS = dict(
 
 def wrap(a):
     return math.atan2(math.sin(a), math.cos(a))
+
+
+# Which recognition the state needs (the state_coordinator switches the detectors on and off,
+# so the Pi never runs YOLO and MediaPipe at the same time):
+#   commands (gestures + voice): only where the state machine accepts commands, plus the short
+#     posture changes between the Grundpositionen (no flicker, the debounce keeps running)
+#   bones: during the search until the bone is touched; enabled already while turning 180 deg
+#     so the detector delivers in time for the first scan
+COMMAND_STATES = (STARTZUSTAND,) + GRUNDPOSITIONEN + (
+    SITZPOSITION_EINNEHMEN, STEHPOSITION_EINNEHMEN, LIEGEPOSITION_EINNEHMEN)
+BONE_STATES = (SUCHE_DREHEN, SUCHE_SCANNEN, SUCHE_VORWAERTS_1M, SUCHE_AUSRICHTEN, SUCHE_ANFAHREN,
+               SUCHE_KOPF_SENKEN, SUCHE_BERUEHREN)
+
+
+def perception_for(state):
+    """{'gesture': bool, 'voice': bool, 'bone': bool} for a state of the machine."""
+    commands = state in COMMAND_STATES
+    return {'gesture': commands, 'voice': commands, 'bone': state in BONE_STATES}
 
 
 class RobotPort:
@@ -163,10 +181,10 @@ class DogFSM:
 
     def on_shutdown(self, now):
         self.now = now
-        if self.state == SITZEN:
+        if self.state in GRUNDPOSITIONEN:
             self._enter(AUSSCHALTEN)
         else:
-            self.log(f'"System ausschalten" ignored in {self.state} (only from SITZEN)')
+            self.log(f'"System ausschalten" ignored in {self.state} (only from Stehen/Sitzen/Liegen)')
 
     def on_bone_contact(self, pressed, now):
         self.now = now
@@ -258,9 +276,9 @@ class DogFSM:
         elif cmd == 'SUCH' and source in ('voice', 'button'):
             self.search_start = self.now
             self._enter(SUCHE_DREHEN)
-        elif cmd == 'BRAV' and source == 'voice' and s == STEHEN:
+        elif cmd == 'BRAV' and source == 'voice':
             self._enter(BRAV_MACHEN)
-        elif cmd == 'TRICK' and s == LIEGEN:
+        elif cmd == 'TRICK':
             self._enter(KUNSTSTUECK_MACHEN)
         elif cmd == 'SITZ' and source in ('gesture', 'voice') and s in (STEHEN, LIEGEN):
             self._enter(SITZPOSITION_EINNEHMEN)
@@ -311,10 +329,10 @@ class DogFSM:
         # ---- Brav / Kunststueck
         elif state == BRAV_MACHEN:
             r.signal(ACK)
-            self._run([('behavior', 'BRAV')], STEHEN)
+            self._run([('behavior', 'BRAV')] + stand, STEHEN)            # ends in Stehen
         elif state == KUNSTSTUECK_MACHEN:
             r.signal(ACK)
-            self._run([('behavior', 'TRICK'), ('posture', STAND)], STEHEN)
+            self._run([('behavior', 'TRICK')] + stand, STEHEN)           # ends in Stehen
         # ---- Suche
         elif state == SUCHE_DREHEN:
             r.signal(ACK)                                       # entry of "Suche"

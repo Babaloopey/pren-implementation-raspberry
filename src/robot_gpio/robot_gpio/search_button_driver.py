@@ -1,21 +1,20 @@
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Bool
-from gpiozero import Button
+
+from .polled_button import PolledButton
 
 
 class SearchButtonDriver(Node):
     def __init__(self):
         super().__init__('search_button_driver')
-        self.declare_parameter('gpio_pin', 23)  # BCM pin number (bone button uses 17)
+        self.declare_parameter('gpio_pin', 26)  # BCM pin number (bone button uses 17)
         pin = self.get_parameter('gpio_pin').value
 
         self.publisher_ = self.create_publisher(Bool, '/perception/search_contact', 10)
 
-        # pull_up=True assumes the button connects the GPIO pin to GND
-        self.button = Button(pin, pull_up=True, bounce_time=0.05)
-        self.button.when_pressed = self.on_press
-        self.button.when_released = self.on_release
+        # the button connects the GPIO pin to GND
+        self.button = PolledButton(pin, self.on_press, self.on_release)
 
         self.get_logger().info(f'search_button_driver started on GPIO {pin} -> publishing to /perception/search_contact')
 

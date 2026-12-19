@@ -38,8 +38,10 @@ def generate_launch_description():
                               description='publish annotated images on /perception/*_debug'),
         DeclareLaunchArgument('mic', default_value='MV7', description='microphone name substring'),
 
+        # libcamera crashes now and then on the Pi: start the camera again instead of staying blind
         Node(package='robot_vision', executable='camera_driver', name='camera_driver',
-             output='screen', condition=IfCondition(arg('camera'))),
+             output='screen', parameters=[config], condition=IfCondition(arg('camera')),
+             respawn=True, respawn_delay=2.0),
         Node(package='robot_vision', executable='bone_detector', name='bone_detector',
              output='screen', parameters=[config, debug], condition=IfCondition(arg('bones'))),
         Node(package='robot_vision', executable='gesture_detector', name='gesture_detector',

@@ -12,12 +12,16 @@ Technology as in PythonProject/poc.py, but MediaPipe only:
 
 Subscribes:
   image_topic (sensor_msgs/Image, default /camera/image_raw from camera_driver)
+  /perception/gesture_enable std_msgs/Bool (latched, from state_coordinator). false: the node
+                             unsubscribes from the camera and does nothing; the models stay loaded,
+                             so it is back with the next frame. Until the first message: on.
 Publishes:
   /perception/gestures       robot_interfaces/Gesture, once each time a gesture becomes stable
   /perception/gesture_debug  sensor_msgs/Image (only with publish_debug_image:=true)
 """
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import cv2
 import mediapipe as mp
@@ -27,13 +31,19 @@ import rclpy
 import rclpy.executors
 from cv_bridge import CvBridge
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
 from robot_interfaces.msg import Gesture
 from sensor_msgs.msg import Image
+from std_msgs.msg import Bool
 
-from .bone_detector import default_model
+from .bone_detector import ENABLE_QOS, default_model
 from .gesture_logic import DEFAULTS, NONE, GestureLogic, mediapipe_persons
 from .perf import PerfStats, age_ms
+
+# Camera images (~0.7 MB): best effort loses whole frames as soon as one UDP fragment is missing
+# (measured: ~50 % of the frames). Reliable with a short queue delivers all of them; only the
+# newest frame is processed anyway.
+IMAGE_QOS = QoSProfile(depth=2, history=HistoryPolicy.KEEP_LAST, reliability=ReliabilityPolicy.RELIABLE)
 
 
 class GestureDetector(Node):
@@ -44,10 +54,14 @@ class GestureDetector(Node):
             ('gesture_model_path', default_model('gesture_recognizer.task')),
             ('pose_model_path', default_model('pose_landmarker_lite.task')),
             ('image_topic', '/camera/image_raw'),
-            ('max_rate', 15.0),              # Hz; the vote window (history_length) is in frames
+            ('enable_topic', '/perception/gesture_enable'),   # '' = always on
+            ('max_rate', 15.0),             # Hz; the vote window (history_length) is in frames
             ('process_width', 640),          # downscale before inference (0 = keep size)
             ('pose_every_n', 2),             # pose only every n-th frame, box reused in between
-            ('num_poses', 2),                # the largest person is used
+            # MediaPipe searches the whole image again in every frame while it sees fewer persons/hands
+            # than allowed here. Pi 4, one person visible: 2 poses -> 217 ms, 1 pose -> 99 ms.
+            ('num_poses', 1),                # > 1: the largest person is used
+            ('num_hands', 2),                # 1 is faster (278 -> 97 ms), but can stick to the resting hand
             ('pose_conf', 0.5),
             ('flip_horizontal', False),      # poc.py mirrored the webcam; the robot camera is not mirrored
             ('hand_detection_conf', 0.5),
@@ -66,7 +80,7 @@ class GestureDetector(Node):
             vision.GestureRecognizerOptions(
                 base_options=mp_python.BaseOptions(model_asset_path=self.p['gesture_model_path']),
                 running_mode=vision.RunningMode.VIDEO,
-                num_hands=2,
+                num_hands=self.p['num_hands'],
                 min_hand_detection_confidence=self.p['hand_detection_conf'],
                 min_hand_presence_confidence=0.5,
                 min_tracking_confidence=0.5,
@@ -95,9 +109,29 @@ class GestureDetector(Node):
         self.debug_pub = (self.create_publisher(Image, '/perception/gesture_debug', 1)
                           if self.p['publish_debug_image'] else None)
 
-        self.create_subscription(Image, self.p['image_topic'], self.on_image, qos_profile_sensor_data)
+        self.image_sub = None
+        self.set_enabled(True)
+        if self.p['enable_topic']:
+            self.create_subscription(Bool, self.p['enable_topic'], lambda m: self.set_enabled(m.data), ENABLE_QOS)
+        # The pose runs in its own thread next to the hands (MediaPipe releases the GIL): on the Pi 4
+        # 237 instead of 274 ms per image. step() waits for both, so they always belong together.
+        self.pose_thread = ThreadPoolExecutor(max_workers=1, thread_name_prefix='pose')
         self.create_timer(1.0 / max(self.p['max_rate'], 0.1), self.step)
         self.get_logger().info(f'gesture_detector ready on {self.p["image_topic"]} (SITZ / PLATZ / AUF / TRICK)')
+
+    def set_enabled(self, on):
+        """Switched by the state_coordinator: no camera subscription = no image copies, no inference."""
+        if on == (self.image_sub is not None):
+            return
+        if on:
+            self.logic.reset()               # start with an empty vote, no gesture from before
+            self.published = NONE
+            self.last_frame_time = time.monotonic()
+            self.image_sub = self.create_subscription(Image, self.p['image_topic'], self.on_image, IMAGE_QOS)
+        else:
+            self.destroy_subscription(self.image_sub)
+            self.image_sub, self.latest = None, None
+        self.get_logger().info('enabled' if on else 'disabled (state_coordinator)')
 
     def on_image(self, msg):
         if self.latest is not None:
@@ -131,15 +165,16 @@ class GestureDetector(Node):
                             data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
 
         t0 = time.perf_counter()
-        pose_ms = 0.0
+        pose_job, pose_ms = None, 0.0
         if self.frame_no % max(1, self.p['pose_every_n']) == 0 or self.frame_no == 1:
-            pose_result = self.pose.detect_for_video(mp_image, ts)
-            self.logic.update_pose(mediapipe_persons(pose_result, w, h), w, h)
-            pose_ms = (time.perf_counter() - t0) * 1000
+            pose_job = self.pose_thread.submit(self.detect_pose, mp_image, ts)
 
-        t1 = time.perf_counter()
         result = self.recognizer.recognize_for_video(mp_image, ts)
-        hands_ms = (time.perf_counter() - t1) * 1000
+        hands_ms = (time.perf_counter() - t0) * 1000
+
+        if pose_job is not None:
+            pose_result, pose_ms = pose_job.result()
+            self.logic.update_pose(mediapipe_persons(pose_result, w, h), w, h)
 
         current, hands = self.logic.update_hands(result, w, h)
         stable = self.logic.stabilize(current)
@@ -162,6 +197,12 @@ class GestureDetector(Node):
         if self.debug_pub is not None:
             self.publish_debug(frame, hands, stable, msg.header)
 
+    def detect_pose(self, mp_image, ts):
+        """Runs in pose_thread. Returns (result, duration in ms)."""
+        t0 = time.perf_counter()
+        result = self.pose.detect_for_video(mp_image, ts)
+        return result, (time.perf_counter() - t0) * 1000
+
     def publish_debug(self, frame, hands, stable, header):
         img = frame.copy()
         h, w = img.shape[:2]
@@ -183,6 +224,7 @@ class GestureDetector(Node):
         self.debug_pub.publish(out)
 
     def destroy_node(self):
+        self.pose_thread.shutdown()          # waits for a running pose before its model is closed
         self.recognizer.close()
         self.pose.close()
         super().destroy_node()

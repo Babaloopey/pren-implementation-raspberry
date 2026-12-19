@@ -10,7 +10,7 @@ Output: a debounced command SITZ / PLATZ / AUF / TRICK or NONE.
           MediaPipe has no "pointing down" class, so PLATZ comes from the hand landmarks
           (geometry), exactly as in poc.py.
 
-Thresholds are identical to poc.py; all of them can be overridden via the constructor.
+Thresholds are identical to poc.py (except the votes of the debounce); all of them can be overridden via the constructor.
 poc.py used YOLO26-pose (COCO keypoints); here MediaPipe Pose is mapped onto the same
 COCO indices (mediapipe_persons), so the torso/arm logic is unchanged.
 """
@@ -64,9 +64,9 @@ DEFAULTS = dict(
     open_palm_min=0.5,
     pointing_up_min=0.5,
     thumb_up_min=0.6,            # TRICK
-    history_length=10,
-    enter_votes=6,
-    keep_votes=4,
+    history_length=6,            # poc.py: 6 of 10, keep 4; the Pi only manages ~3 images per second
+    enter_votes=4,
+    keep_votes=2,
 )
 
 
@@ -255,10 +255,10 @@ class GestureLogic:
 
     # ------------------------------------------------------------------ debounce
     def stabilize(self, current):
-        """Majority vote over the last frames (same rule as poc.py). Returns the stable command."""
+        """Majority vote over the last frames. Returns the stable command."""
         c = self.c
         self.history.append(current)
-        if len(self.history) < c['history_length']:
+        if len(self.history) < c['enter_votes']:     # enough votes count, even before the window is full
             return self.stable
         counts = Counter(self.history)
         candidate, votes = counts.most_common(1)[0]

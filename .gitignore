@@ -4,3 +4,7 @@ log/
 .idea/
 __pycache__/
 *.pyc
+logs/
+tools/.venv-bridge/
+software-architecture/architektur.pdf
+software-architecture/architektur.html

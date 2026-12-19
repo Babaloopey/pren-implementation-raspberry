@@ -1,13 +1,22 @@
 # Parameters for the vision nodes. Override on the command line with
 #   ros2 run robot_vision bone_detector --ros-args -p camera_height:=0.18
 # (colcon build --symlink-install: edits here need no rebuild)
+camera_driver:
+  ros__parameters:
+    width: 640                         # published image; the detectors work with 640 px anyway.
+    height: 360                        # height must match image_height in robot_core/config/core.yaml
+    fps: 10
+    capture_width: 1920                # read from the camera. Below 1920x1080 libcamera only uses the
+    capture_height: 1080               # middle 67 % of the image and dfov_deg would be wrong
+
 bone_detector:
   ros__parameters:
     image_topic: /camera/image_raw     # straight from camera_driver (no image_processor)
     conf_threshold: 0.5
     iou_threshold: 0.45
-    max_rate: 5.0                      # Hz; 640 px YOLO26n on a Pi 5 needs roughly 150-300 ms
-    num_threads: 4
+    max_rate: 5.0                      # Hz, upper limit
+    num_threads: 3                     # Pi 4 with a load like the other nodes (no busy-waiting):
+                                       # 2 -> 325 ms, 3 -> 293 ms, 4 -> 313 ms per image
     flip_horizontal: false
     # --- camera: Raspberry Pi Camera Module 3 (standard lens) ---
     dfov_deg: 75.0                     # diagonal field of view (Module 3 Wide: 120.0)
@@ -30,7 +39,8 @@ gesture_detector:
     max_rate: 15.0
     process_width: 640
     pose_every_n: 2
-    num_poses: 2
+    num_poses: 1                       # 2 costs 118 ms more per pose on the Pi 4
+    num_hands: 2                       # 1 saves 181 ms per image, but can stick to the resting hand
     pose_conf: 0.5
     flip_horizontal: false
     hand_detection_conf: 0.5
@@ -42,6 +52,6 @@ gesture_detector:
     publish_debug_image: false
     stats_interval: 10.0               # s between "perf:" log lines, 0 = off
     # debounce (frames): command needs enter_votes of the last history_length frames
-    history_length: 10
-    enter_votes: 6
-    keep_votes: 4
+    history_length: 6
+    enter_votes: 4
+    keep_votes: 2

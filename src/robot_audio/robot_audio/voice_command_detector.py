@@ -10,6 +10,9 @@ embedding network are computed once per chunk, not once per word.
 
 Subscribes:
   /audio/raw              robot_interfaces/AudioChunk (16 kHz mono from microphone_driver)
+  /perception/voice_enable std_msgs/Bool (latched, from state_coordinator). false: audio is dropped,
+                          no inference; on again the model state is reset so no old audio fires.
+                          Until the first message: on.
 Publishes:
   /perception/voice_cmds  robot_interfaces/VoiceCommand, once per detected word
   /perception/voice_scores std_msgs/Float32MultiArray, scores of all words in `commands`
@@ -25,11 +28,15 @@ import rclpy
 import rclpy.executors
 from ament_index_python.packages import get_package_share_directory
 from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from robot_interfaces.msg import AudioChunk, VoiceCommand
-from std_msgs.msg import Float32MultiArray
+from std_msgs.msg import Bool, Float32MultiArray
 
 RATE = 16000
 CHUNK = 1280            # 80 ms, what openWakeWord expects per predict()
+# on/off switch from the state_coordinator: latched, a (re)started detector gets the current value
+ENABLE_QOS = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                        durability=DurabilityPolicy.TRANSIENT_LOCAL)
 
 
 def default_model_dir():
@@ -54,6 +61,7 @@ class VoiceCommandDetector(Node):
             ('cooldown_s', 1.5),             # per command
             ('global_cooldown_s', 0.8),      # after any command, so one word can't fire two models
             ('audio_topic', '/audio/raw'),
+            ('enable_topic', '/perception/voice_enable'),   # '' = always on
             ('publish_scores', False),
             ('stats_interval', 10.0),        # s between perf log lines, 0 = off
         ])
@@ -94,13 +102,29 @@ class VoiceCommandDetector(Node):
         # Inference runs in its own thread so a slow predict() never blocks the subscription.
         self.stop_event = threading.Event()
         self.chunks = queue.Queue(maxsize=50)
+        self.enabled = True
+        self.reset_pending = threading.Event()
         self.create_subscription(AudioChunk, self.p['audio_topic'], self.on_audio, 50)
+        if self.p['enable_topic']:
+            self.create_subscription(Bool, self.p['enable_topic'], self.on_enable, ENABLE_QOS)
         self.worker = threading.Thread(target=self.process_loop, daemon=True)
         self.worker.start()
         words = ', '.join(f'{c} (>{t})' for c, t in self.words.values())
         self.get_logger().info(f'voice_command_detector ready on {self.p["audio_topic"]}, words: {words}')
 
+    def on_enable(self, msg):
+        """Switched by the state_coordinator. The subscription stays (audio is tiny), but nothing is
+        queued or inferred while off."""
+        if msg.data == self.enabled:
+            return
+        self.enabled = msg.data
+        if msg.data:
+            self.reset_pending.set()      # the worker clears buffers + model state before the next chunk
+        self.get_logger().info('enabled' if msg.data else 'disabled (state_coordinator)')
+
     def on_audio(self, msg):
+        if not self.enabled:
+            return
         if msg.sample_rate != RATE:
             if not self.warned_rate:
                 self.get_logger().error(f'audio must be {RATE} Hz, got {msg.sample_rate} Hz -> ignored')
@@ -123,6 +147,11 @@ class VoiceCommandDetector(Node):
                 samples = self.chunks.get(timeout=0.2)
             except queue.Empty:
                 continue
+            if not self.enabled:
+                continue                  # switched off: drop what is still queued
+            if self.reset_pending.is_set():
+                self.reset_pending.clear()
+                self.reset_state()
             self.buf = np.concatenate([self.buf, samples])
             while len(self.buf) >= CHUNK:
                 chunk, self.buf = self.buf[:CHUNK], self.buf[CHUNK:]
@@ -130,6 +159,14 @@ class VoiceCommandDetector(Node):
                 scores = self.model.predict(chunk)
                 self.perf((time.perf_counter() - t0) * 1000)
                 self.detect(scores)
+
+    def reset_state(self):
+        """After a pause: forget old audio (buffer, consecutive hits, openWakeWord's own history)."""
+        self.buf = np.zeros(0, dtype=np.int16)
+        for k in self.hits:
+            self.hits[k] = 0
+        if hasattr(self.model, 'reset'):
+            self.model.reset()
 
     def perf(self, ms):
         """perf: 12.5 chunks/s (realtime 12.5), predict 9/15 ms of 80 ms, 0 dropped, backlog 0"""
