@@ -23,7 +23,7 @@ flowchart LR
 
 | Schnittstelle | Technik | Software-Seite |
 |---|---|---|
-| Kamera | CSI, libcamera / GStreamer, 1280×720 | `camera_driver` → `/camera/image_raw` |
+| Kamera | CSI, libcamera / GStreamer, 640×360 | `camera_driver` → `/camera/image_raw` |
 | Mikrofon | USB, 48 kHz | `microphone_driver` → `/audio/raw` (16 kHz) |
 | Taster, LED, Buzzer | GPIO (gpiozero/lgpio) | `robot_gpio`-Treiber |
 | Mikrocontroller | UART 115200 Baud | `serial_uart` (geplant) ↔ `/motor_command`, `/mcu/odom` |

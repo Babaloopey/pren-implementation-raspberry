@@ -1,6 +1,14 @@
 # Parameters for the vision nodes. Override on the command line with
 #   ros2 run robot_vision bone_detector --ros-args -p camera_height:=0.18
 # (colcon build --symlink-install: edits here need no rebuild)
+camera_driver:
+  ros__parameters:
+    width: 640                         # published image; the detectors work with 640 px anyway.
+    height: 360                        # height must match image_height in robot_core/config/core.yaml
+    fps: 10
+    capture_width: 1920                # read from the camera. Below 1920x1080 libcamera only uses the
+    capture_height: 1080               # middle 67 % of the image and dfov_deg would be wrong
+
 bone_detector:
   ros__parameters:
     image_topic: /camera/image_raw     # straight from camera_driver (no image_processor)

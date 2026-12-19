@@ -39,7 +39,7 @@ from .bone_detector import ENABLE_QOS, default_model
 from .gesture_logic import DEFAULTS, NONE, GestureLogic, mediapipe_persons
 from .perf import PerfStats, age_ms
 
-# Camera images (~2.7 MB): best effort loses whole frames as soon as one UDP fragment is missing
+# Camera images (~0.7 MB): best effort loses whole frames as soon as one UDP fragment is missing
 # (measured: ~50 % of the frames). Reliable with a short queue delivers all of them; only the
 # newest frame is processed anyway.
 IMAGE_QOS = QoSProfile(depth=2, history=HistoryPolicy.KEEP_LAST, reliability=ReliabilityPolicy.RELIABLE)

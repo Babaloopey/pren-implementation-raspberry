@@ -4,7 +4,7 @@ state_coordinator:
     log_dir: ~/pren_logs
     rate: 20.0
     # --- "Knochen ist nahe" (no distance without camera height -> image position) ---
-    image_height: 720                  # camera_driver: 1280x720
+    image_height: 360                  # = height of camera_driver in robot_vision/config/vision.yaml
     near_bottom_frac: 0.95             # bbox bottom edge in the lowest 5 % of the image (horizontal camera
                                        # at ~25 cm sees the floor only from ~0.66 m: "near" = ~0.75 m)
     near_distance: 0.35                # m, used instead when bone_detector knows the camera height

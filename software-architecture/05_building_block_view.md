@@ -29,7 +29,7 @@ mit dem Mikrocontroller.
 
 | Paket | Node | Eingang | Ausgang | Aufgabe |
 |---|---|---|---|---|
-| `robot_vision` | `camera_driver` | Kamera (CSI) | `/camera/image_raw` | 1280×720 BGR, ~30 fps |
+| `robot_vision` | `camera_driver` | Kamera (CSI) | `/camera/image_raw` | 640×360 BGR, 10 fps |
 | | `gesture_detector` | `/camera/image_raw`, `/perception/gesture_enable` | `/perception/gestures` | MediaPipe Hand + Pose → SITZ, PLATZ, AUF, TRICK; sendet einmal, wenn die Geste in 6 von 10 Bildern stabil ist |
 | | `bone_detector` | `/camera/image_raw`, `/perception/bone_enable` | `/perception/bone_position` (+ `pylon_position`) | YOLO26 ONNX (640×384) → Richtung (`bearing`) jedes Knochens, optional Bodenposition |
 | `robot_audio` | `microphone_driver` | Mikrofon (USB) | `/audio/raw` | 48 kHz → 16 kHz mono, 80-ms-Blöcke |

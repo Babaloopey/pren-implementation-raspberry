@@ -42,7 +42,7 @@ from std_msgs.msg import Bool
 from .perf import PerfStats, age_ms
 from .yolo_onnx import YoloOnnx
 
-# Camera images (~2.7 MB): best effort loses whole frames as soon as one UDP fragment is missing
+# Camera images (~0.7 MB): best effort loses whole frames as soon as one UDP fragment is missing
 # (measured: ~50 % of the frames). Reliable with a short queue delivers all of them; only the
 # newest frame is processed anyway.
 IMAGE_QOS = QoSProfile(depth=2, history=HistoryPolicy.KEEP_LAST, reliability=ReliabilityPolicy.RELIABLE)

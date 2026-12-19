@@ -27,7 +27,7 @@ bone_button_driver ────/perception/bone_contact────────�
 ```
 
 Es gibt **keinen `image_processor` und keinen `voice_processor`**: Die Treiber liefern bereits das
-Endformat (Kamera: 1280×720 BGR; Mikrofon: 16 kHz mono in 80-ms-Blöcken). Die modellspezifische
+Endformat (Kamera: 640×360 BGR; Mikrofon: 16 kHz mono in 80-ms-Blöcken). Die modellspezifische
 Vorverarbeitung (YOLO: Letterbox 640×384, MediaPipe: RGB 640 px) passiert in den Detektoren, weil
 jedes Modell eine andere braucht; ein Zwischen-Node würde jedes Bild nur ein zweites Mal kopieren.
 
@@ -35,7 +35,7 @@ jedes Modell eine andere braucht; ein Zwischen-Node würde jedes Bild nur ein zw
 
 | Topic | Typ | Von → An | Inhalt |
 |---|---|---|---|
-| `/camera/image_raw` | `sensor_msgs/Image` | `camera_driver` → Detektoren | 1280×720 `bgr8`, ~30 fps |
+| `/camera/image_raw` | `sensor_msgs/Image` | `camera_driver` → Detektoren | 640×360 `bgr8`, 10 fps |
 | `/audio/raw` | `robot_interfaces/AudioChunk` | `microphone_driver` → `voice_command_detector` | 16 kHz mono int16, 1280 Samples (80 ms) pro Nachricht |
 | `/perception/gestures` | `robot_interfaces/Gesture` | `gesture_detector` | `command` (`SITZ`, `PLATZ`, `AUF`, `TRICK`), `confidence` |
 | `/perception/voice_cmds` | `robot_interfaces/VoiceCommand` | `voice_command_detector` | `command` (`SUCH`, `HIER`, `BRAV`, `SITZ`), `confidence` |
@@ -415,8 +415,8 @@ Erkennungs-Node schreibt alle 10 s eine Zeile:
 
 **Stellschrauben, falls es nicht reicht:** `max_rate` der Detektoren senken; `process_width: 480`
 und `pose_every_n: 3` bei den Gesten; das 320er-YOLO-Modell (`-p model_path:=...bone_recognition_320.onnx`,
-liegt in `PythonProject/personenerkennung_abstandserkennung_objekterkennung/yolo/models/`); `num_threads` anpassen; den `camera_driver`
-auf 15 fps setzen (jedes Bild wird von zwei Nodes gelesen).
+liegt in `PythonProject/personenerkennung_abstandserkennung_objekterkennung/yolo/models/`); `num_threads` anpassen; `fps` des
+`camera_driver` senken.
 
 ## Modelle
 

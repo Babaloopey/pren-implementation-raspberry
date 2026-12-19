@@ -57,7 +57,7 @@ sequenceDiagram
     participant C as command_coordinator
     participant MCU as Mikrocontroller
     participant HW as LED / Buzzer
-    Cam->>G: /camera/image_raw (30 fps)
+    Cam->>G: /camera/image_raw (10 fps)
     Note over G: Geste in 6 von 10 Bildern
     G->>S: /perception/gestures: SITZ
     Note over S: STEHEN → SITZPOSITION_EINNEHMEN

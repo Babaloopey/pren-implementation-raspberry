@@ -41,7 +41,7 @@ class PcBridge(Node):
         super().__init__('pc_bridge')
         params = self.declare_parameters('', [
             ('video_port', 5601), ('audio_port', 5602),
-            ('width', 1280), ('height', 720),        # the camera model of the robot expects 1280x720
+            ('width', 640), ('height', 360),         # same image size as camera_driver
         ])
         self.p = {prm.name: prm.value for prm in params}
         self.image_pub = self.create_publisher(Image, '/camera/image_raw', 5)
@@ -87,7 +87,7 @@ class PcBridge(Node):
                 top, left = (H - frame.shape[0]) // 2, (W - frame.shape[1]) // 2
                 frame = cv2.copyMakeBorder(frame, top, H - frame.shape[0] - top, left, W - frame.shape[1] - left,
                                            cv2.BORDER_CONSTANT, value=(0, 0, 0))
-                if not self.stats.get('warned'):
+                if (top or left) and not self.stats.get('warned'):
                     self.get_logger().warn(f'webcam delivers {w}x{h}, padded to {W}x{H} (bearing of bones is off)')
                     self.stats['warned'] = True
             if self.stats['frames'] % 5 == 0:

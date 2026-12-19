@@ -94,7 +94,7 @@ tar czf ~/pren_test_$(date +%Y%m%d).tgz -C ~ pren_logs
 
 | Wert | Gut |
 |---|---|
-| Kamera | ~30 Hz |
+| Kamera | ~10 Hz |
 | Audio | ~12.5 Hz |
 | Gesten | ≥ 10 Hz processed |
 | Sprache | 0 dropped |

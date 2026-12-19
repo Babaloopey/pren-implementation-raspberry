@@ -27,7 +27,7 @@ def wrap(a):
 class Camera:
     """Pinhole model identical to bone_detector's (diagonal FOV, pitch 0, square pixels)."""
 
-    def __init__(self, width=1280, height=720, dfov_deg=75.0, height_m=0.25, offset=0.2, range_max=3.5):
+    def __init__(self, width=640, height=360, dfov_deg=75.0, height_m=0.25, offset=0.2, range_max=3.5):
         self.w, self.h = width, height
         self.f = (math.hypot(width, height) / 2) / math.tan(math.radians(dfov_deg) / 2)
         self.cx, self.cy = width / 2, height / 2
@@ -127,7 +127,7 @@ class World:
                 continue
             if noise:
                 bearing += self.rng.gauss(0.0, math.radians(1.0))
-                jitter = self.rng.gauss(0.0, 3.0)
+                jitter = self.rng.gauss(0.0, 1.5)
                 bbox = [bbox[0] + jitter, bbox[1] + jitter, bbox[2] + jitter, min(self.camera.h, bbox[3] + jitter)]
             out.append({'class_id': cls, 'bearing': bearing, 'bbox': bbox, 'distance': d,
                         'score': round(p_detect * self.rng.uniform(0.85, 1.0), 2) if noise else 0.9,

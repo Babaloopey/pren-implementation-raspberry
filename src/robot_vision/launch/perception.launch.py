@@ -39,7 +39,7 @@ def generate_launch_description():
         DeclareLaunchArgument('mic', default_value='MV7', description='microphone name substring'),
 
         Node(package='robot_vision', executable='camera_driver', name='camera_driver',
-             output='screen', condition=IfCondition(arg('camera'))),
+             output='screen', parameters=[config], condition=IfCondition(arg('camera'))),
         Node(package='robot_vision', executable='bone_detector', name='bone_detector',
              output='screen', parameters=[config, debug], condition=IfCondition(arg('bones'))),
         Node(package='robot_vision', executable='gesture_detector', name='gesture_detector',

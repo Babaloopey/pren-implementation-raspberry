@@ -55,9 +55,9 @@ def load_image(path):
         img = cv2.imread(path)
         if img is not None:
             print(f'image: {path} {img.shape[1]}x{img.shape[0]}')
-            return cv2.resize(img, (1280, 720)) if img.shape[:2] != (720, 1280) else img
-    print('image: random noise 1280x720 (use --image or frame_saver for a real frame)')
-    return np.random.randint(0, 255, (720, 1280, 3), dtype=np.uint8)
+            return cv2.resize(img, (640, 360), interpolation=cv2.INTER_AREA) if img.shape[:2] != (360, 640) else img
+    print('image: random noise 640x360 (use --image or frame_saver for a real frame)')
+    return np.random.randint(0, 255, (360, 640, 3), dtype=np.uint8)
 
 
 def system_info():
@@ -85,8 +85,8 @@ def bench_gestures(img, runs):
     import mediapipe as mp
     from mediapipe.tasks import python as mpp
     from mediapipe.tasks.python import vision
-    small = cv2.resize(img, (640, 360), interpolation=cv2.INTER_AREA)   # process_width 640
-    rgb = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(small, cv2.COLOR_BGR2RGB))
+    # the camera image already has process_width (640 px)
+    rgb = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
     mode = vision.RunningMode.VIDEO
     rec = vision.GestureRecognizer.create_from_options(vision.GestureRecognizerOptions(
         base_options=mpp.BaseOptions(model_asset_path=os.path.join(VMODELS, 'gesture_recognizer.task')),
@@ -101,9 +101,7 @@ def bench_gestures(img, runs):
         return ts[0]
     h = stats('MediaPipe gestures (hands, 640px)', timed(lambda: rec.recognize_for_video(rgb, nxt()), runs))
     p = stats('MediaPipe pose lite (640px)', timed(lambda: pose.detect_for_video(rgb, nxt()), runs))
-    conv = stats('BGR->RGB + resize 1280->640', timed(
-        lambda: cv2.cvtColor(cv2.resize(img, (640, 360), interpolation=cv2.INTER_AREA),
-                             cv2.COLOR_BGR2RGB), runs))
+    conv = stats('BGR->RGB', timed(lambda: cv2.cvtColor(img, cv2.COLOR_BGR2RGB), runs))
     per_frame = h + p / 2 + conv                                        # pose_every_n = 2
     print(f'{"  gesture_detector per frame":<34} ~{per_frame:.0f} ms -> max {1000 / per_frame:.1f} fps '
           f'(configured max_rate 15)')
