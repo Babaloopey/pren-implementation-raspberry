@@ -28,7 +28,7 @@ bone_button_driver ────/perception/bone_contact────────�
 
 Es gibt **keinen `image_processor` und keinen `voice_processor`**: Die Treiber liefern bereits das
 Endformat (Kamera: 1280×720 BGR; Mikrofon: 16 kHz mono in 80-ms-Blöcken). Die modellspezifische
-Vorverarbeitung (YOLO: Letterbox 640×640, MediaPipe: RGB 640 px) passiert in den Detektoren, weil
+Vorverarbeitung (YOLO: Letterbox 640×384, MediaPipe: RGB 640 px) passiert in den Detektoren, weil
 jedes Modell eine andere braucht; ein Zwischen-Node würde jedes Bild nur ein zweites Mal kopieren.
 
 ## Topics und Nachrichten
@@ -169,7 +169,7 @@ z. B. `ros2 run robot_gpio search_button_driver --ros-args -p gpio_pin:=24`.
 
 | Was | Wofür | Wo (Code) | Datei / Installation |
 |---|---|---|---|
-| **YOLO26n**, eigenes Training (Knochen, Pylon), ONNX 640×640 | Knochen- und Pylonen-Boxen | `robot_vision/bone_detector.py` | `robot_vision/models/bone_recognition_640.onnx` |
+| **YOLO26n**, eigenes Training (Knochen, Pylon), ONNX 640×384 | Knochen- und Pylonen-Boxen | `robot_vision/bone_detector.py` | `robot_vision/models/bone_recognition_640x384.onnx` |
 | **onnxruntime** (CPU) | führt YOLO ohne PyTorch/Ultralytics aus | `robot_vision/yolo_onnx.py` | pip `onnxruntime` |
 | Kameramodell (75° diagonal) | Pixel → Winkel; optional Bodenprojektion | `GroundProjector` in `bone_detector.py` | `robot_vision/config/vision.yaml` |
 | **MediaPipe Gesture Recognizer** | Handpunkte + `Open_Palm` / `Pointing_Up` / `Thumb_Up` | `robot_vision/gesture_detector.py` | `robot_vision/models/gesture_recognizer.task`, pip `mediapipe` |
@@ -415,16 +415,16 @@ Erkennungs-Node schreibt alle 10 s eine Zeile:
 
 **Stellschrauben, falls es nicht reicht:** `max_rate` der Detektoren senken; `process_width: 480`
 und `pose_every_n: 3` bei den Gesten; das 320er-YOLO-Modell (`-p model_path:=...bone_recognition_320.onnx`,
-liegt in `PythonProject/ros-recognition-nodes/models/`); `num_threads` anpassen; den `camera_driver`
+liegt in `PythonProject/personenerkennung_abstandserkennung_objekterkennung/yolo/models/`); `num_threads` anpassen; den `camera_driver`
 auf 15 fps setzen (jedes Bild wird von zwei Nodes gelesen).
 
 ## Modelle
 
 | Datei | Herkunft |
 |---|---|
-| `robot_vision/models/bone_recognition_640.onnx` | `PythonProject/ros-recognition-nodes/models/` (YOLO26n, Klassen Knochen/Pylon) |
+| `robot_vision/models/bone_recognition_640x384.onnx` | `PythonProject/personenerkennung_abstandserkennung_objekterkennung/yolo/models/` (YOLO26n, Klassen Knochen/Pylon), exportiert mit `export_onnx.py --imgsz 640x384` |
 | `robot_vision/models/gesture_recognizer.task` | MediaPipe, wie in `poc.py` |
 | `robot_vision/models/pose_landmarker_lite.task` | `PythonProject/personenerkennung_abstandserkennung_objekterkennung/mediapipe/` |
 | `robot_audio/models/{such,hier,brav,sitz}_de.onnx` | `PythonProject/spracherkennung/openwakeword/models/` |
 
-Ein anderes Modell ohne Neubau: `-p model_path:=/pfad/zum/modell.onnx`.
+Ein anderes Modell ohne Neubau: `-p model_path:=/pfad/zum/modell.onnx` (ein Dateiname ohne Pfad wird in `robot_vision/models` gesucht).

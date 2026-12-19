@@ -72,7 +72,7 @@ def system_info():
 
 def bench_yolo(img, runs, threads):
     from robot_vision.yolo_onnx import YoloOnnx
-    for name in ('bone_recognition_640.onnx', 'bone_recognition_320.onnx'):
+    for name in ('bone_recognition_640x384.onnx', 'bone_recognition_640.onnx', 'bone_recognition_320.onnx'):
         path = os.path.join(VMODELS, name)
         if not os.path.exists(path):
             continue

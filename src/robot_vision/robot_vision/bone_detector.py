@@ -1,4 +1,4 @@
-"""bone_detector: YOLO26 (ONNX, 640 px) finds bones and pylons in the camera image.
+"""bone_detector: YOLO26 (ONNX, 640x384) finds bones and pylons in the camera image.
 
 Real counterpart of the simulator's `bone_detector`. Runs without PyTorch/Ultralytics
 (onnxruntime only, see yolo_onnx.py).
@@ -105,12 +105,12 @@ class BoneDetector(Node):
     def __init__(self):
         super().__init__('bone_detector')
         params = self.declare_parameters('', [
-            ('model_path', default_model('bone_recognition_640.onnx')),
+            ('model_path', default_model('bone_recognition_640x384.onnx')),
             ('image_topic', '/camera/image_raw'),
             ('enable_topic', '/perception/bone_enable'),   # '' = always on
             ('conf_threshold', 0.5),
             ('iou_threshold', 0.45),
-            ('max_rate', 5.0),               # Hz, inference rate limit (640 px on a Pi: ~3-6 Hz)
+            ('max_rate', 5.0),               # Hz, inference rate limit (Pi 4, 640x640 alone: 2.4 Hz)
             ('num_threads', 4),
             ('flip_horizontal', False),      # experiments used a mirrored webcam image
             # camera model: Pi Camera Module 3, 75 deg diagonal FOV (Module 3 Wide: 120 deg)
@@ -126,6 +126,8 @@ class BoneDetector(Node):
         self.p = {prm.name: prm.value for prm in params}
 
         path = self.p['model_path']
+        if not os.path.dirname(path):
+            path = default_model(path)
         if not os.path.exists(path):
             raise FileNotFoundError(f'model not found: {path}')
         self.model = YoloOnnx(path, num_threads=self.p['num_threads'])

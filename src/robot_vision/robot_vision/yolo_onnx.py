@@ -4,11 +4,11 @@ Supports the two ONNX layouts Ultralytics exports:
   * classic   [1, 4 + nc (+ nk), N]   (cx, cy, w, h, class scores, keypoints)  -> NMS here
   * end2end   [1, N, 6 (+ nk)]        (x1, y1, x2, y2, score, cls, keypoints)  -> no NMS needed
 
-Detection models (bone_recognition_640.onnx) and pose models (yolo26n-pose.onnx,
+Detection models (bone_recognition_640x384.onnx) and pose models (yolo26n-pose.onnx,
 17 keypoints as (x, y, conf)) share the same code path.
 
 Export on the PC (Ultralytics only needed there):
-    YOLO("model.pt").export(format="onnx", imgsz=640, simplify=True, opset=17)
+    YOLO("model.pt").export(format="onnx", imgsz=[384, 640], simplify=True, opset=17)   # [height, width]
 """
 from dataclasses import dataclass, field
 import ast
