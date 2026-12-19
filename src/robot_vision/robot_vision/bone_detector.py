@@ -142,15 +142,17 @@ class BoneDetector(Node):
         self.debug_pub = (self.create_publisher(Image, '/perception/bone_debug', 1)
                           if self.p['publish_debug_image'] else None)
 
+        # Check often and limit the rate in step(): a timer with the period 1 / max_rate would only
+        # start on that grid (5 Hz: a 490 ms inference -> next start after 600 ms).
+        # Paused while the node is switched off: the wake-ups alone cost 14 % of a core on the Pi.
+        self.min_period = 1.0 / max(self.p['max_rate'], 0.1)
+        self.last_start = -self.min_period
+        self.timer = self.create_timer(0.02, self.step)
+
         self.image_sub = None
         self.set_enabled(True)
         if self.p['enable_topic']:
             self.create_subscription(Bool, self.p['enable_topic'], lambda m: self.set_enabled(m.data), ENABLE_QOS)
-        # Check often and limit the rate in step(): a timer with the period 1 / max_rate would only
-        # start on that grid (5 Hz: a 490 ms inference -> next start after 600 ms).
-        self.min_period = 1.0 / max(self.p['max_rate'], 0.1)
-        self.last_start = -self.min_period
-        self.create_timer(0.02, self.step)
         self.get_logger().info(
             f'bone_detector ready: {os.path.basename(path)} '
             f'({self.model.input_w}x{self.model.input_h}, classes {self.model.names}) '
@@ -162,7 +164,9 @@ class BoneDetector(Node):
             return
         if on:
             self.image_sub = self.create_subscription(Image, self.p['image_topic'], self.on_image, IMAGE_QOS)
+            self.timer.reset()
         else:
+            self.timer.cancel()
             self.destroy_subscription(self.image_sub)
             self.image_sub, self.latest = None, None
         self.get_logger().info('enabled' if on else 'disabled (state_coordinator)')
